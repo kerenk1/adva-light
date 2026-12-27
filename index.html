@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>אדווה (Adva) | מנורת ויסות וביופידבק להורים טריים</title>
-  <meta name="description" content="תינוק רגוע מתחיל באמא ואבא רגועים. אדווה – מנורת לילה לוויסות מערכת העצבים בזמן אמת המסתנכרנת לשעון הדופק המצורף בערכה, ללא ידיים וללא מסכים." />
+  <meta name="description" content="תינוק רגוע מתחיל באמא ואבא רגועים. אדווה – מנורת ויסות קומפקטית ללילה המסתנכרנת לחיישן דופק זעיר בערכה ומקרינה אדוות אור שקטות על הרצפה, ללא ידיים וללא מסכים." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,30 +13,19 @@
       --bg-linen: #F6F3EC;
       --bg-sand: #ECE6DA;
       --bg-card: #FDFBF7;
-      --bg-night: #181614;
-      --bg-night-soft: #221F1C;
       --ink: #1C1A17;
       --ink-soft: #57524A;
       --ink-muted: #857E74;
       --terracotta: #B86B35;
-      --amber-glow: #E8A254;
       --border-warm: rgba(28, 26, 23, 0.1);
-      --border-night: rgba(246, 243, 236, 0.14);
-      --radius-xl: 28px;
+      --border-night: rgba(246, 243, 236, 0.18);
+      --radius-xl: 26px;
       --radius-lg: 20px;
       --radius-pill: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Assistant', sans-serif;
       background-color: var(--bg-linen);
@@ -46,892 +35,273 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { max-width: 780px; margin: 0 auto; padding: 0 24px; }
 
-    .container-narrow {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* Sticky Glass Navigation */
     .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(246, 243, 236, 0.84);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 243, 236, 0.86);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-warm);
     }
-
     header {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      max-width: 1080px; margin: 0 auto; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 1.3rem; font-weight: 600; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); }
+    .nav-links { display: none; gap: 24px; }
+    .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.96rem; }
+    @media (min-width: 840px) { .nav-links { display: flex; } }
+    .btn-nav { background: var(--ink); color: var(--bg-linen); text-decoration: none; padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.94rem; font-weight: 500; white-space: nowrap; }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
+    .hero { position: relative; min-height: 82vh; display: flex; align-items: center; padding: 64px 0; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(180deg, rgba(246, 243, 236, 0.88) 0%, rgba(246, 243, 236, 0.78) 55%, rgba(246, 243, 236, 0.96) 100%), url('nordic-bg.jpg');
+      background-size: cover; background-position: center; z-index: 0;
     }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    h1 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .hero-subtitle { font-size: clamp(1.15rem, 2.1vw, 1.34rem); font-weight: 500; margin-bottom: 22px; padding-right: 16px; border-right: 2px solid var(--terracotta); }
+    .hero-prose p { font-size: 1.07rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
 
-    .brand-mark {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      box-shadow: 0 0 0 5px rgba(184, 107, 53, 0.16);
-    }
-
-    .brand-name {
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-en {
-      font-weight: 300;
-      color: var(--ink-muted);
-      font-size: 1.1rem;
-    }
-
-    .nav-links {
-      display: none;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink-soft);
-      font-size: 0.98rem;
-      font-weight: 400;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-    }
-
-    @media (min-width: 840px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .btn-nav {
-      background: var(--ink);
-      color: var(--bg-linen);
-      text-decoration: none;
-      padding: 10px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-nav:hover {
-      background: #2f2c27;
-      transform: translateY(-1px);
-    }
-
-    /* Hero Section - Editorial Split */
-    .hero {
-      padding: 56px 0 88px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    @media (min-width: 940px) {
-      .hero {
-        padding: 76px 0 112px;
-      }
-      .hero-grid {
-        grid-template-columns: 1.12fr 0.88fr;
-        gap: 64px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(2.35rem, 4.6vw, 3.65rem);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.15rem, 2vw, 1.34rem);
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.55;
-      margin-bottom: 26px;
-      padding-right: 16px;
-      border-right: 2px solid var(--terracotta);
-    }
-
-    .hero-prose p {
-      font-size: 1.07rem;
-      font-weight: 300;
-      color: var(--ink-soft);
-      margin-bottom: 16px;
-    }
-
-    .hero-cta-group {
-      margin-top: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
+    .cta-block { margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ink);
-      color: var(--bg-linen);
-      font-family: 'Assistant', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 500;
-      text-decoration: none;
-      padding: 16px 34px;
-      border-radius: var(--radius-pill);
-      border: none;
-      cursor: pointer;
-      transition: all 0.24s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--ink); color: var(--bg-linen); font-family: 'Assistant', sans-serif;
+      font-size: 1.08rem; font-weight: 500; text-decoration: none; padding: 15px 32px;
+      border-radius: var(--radius-pill); border: none; cursor: pointer; transition: all 0.22s ease;
     }
+    .btn-primary:hover { background: var(--terracotta); color: #fff; transform: translateY(-2px); }
+    .cta-note { font-size: 0.93rem; color: var(--ink-muted); }
+    .cta-block.on-dark .cta-note { color: rgba(246, 243, 236, 0.72); }
 
-    .btn-primary:hover {
-      background: var(--terracotta);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(184, 107, 53, 0.22);
+    section { padding: 88px 0; }
+    .section-sand { background: var(--bg-sand); }
+    h2 { font-size: clamp(1.85rem, 3.4vw, 2.5rem); font-weight: 400; line-height: 1.24; margin-bottom: 18px; }
+    .prose-block p { font-size: 1.12rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 18px; }
+    .editorial-quote { margin-top: 24px; padding: 24px 28px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.16rem; font-weight: 500; }
+    .split-editorial { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 860px) { .split-editorial { grid-template-columns: 0.9fr 1.1fr; gap: 56px; } }
+
+    .science-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 28px; }
+    .tab-btn { background: transparent; border: 1px solid var(--border-warm); color: var(--ink-soft); font-family: 'Assistant', sans-serif; font-size: 1rem; padding: 9px 20px; border-radius: var(--radius-pill); cursor: pointer; }
+    .tab-btn.active { background: var(--ink); color: var(--bg-linen); border-color: var(--ink); }
+    .breath-stage { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 28px; }
+    @media (min-width: 800px) { .breath-stage { grid-template-columns: 240px 1fr; padding: 44px; } }
+    .breath-circle-wrap { display: flex; justify-content: center; align-items: center; height: 220px; }
+    .breath-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,162,84,0.35) 0%, rgba(184,107,53,0.12) 65%, transparent 100%);
+      border: 1.5px solid rgba(184, 107, 53, 0.45);
+      display: flex; align-items: center; justify-content: center; font-weight: 500;
+      animation: calmBreath 8s ease-in-out infinite;
     }
+    @keyframes calmBreath { 0%, 100% { transform: scale(0.84); } 50% { transform: scale(1.16); } }
 
-    .cta-micro {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      font-weight: 400;
-    }
+    .journey-section { position: relative; padding: 108px 0; color: #F6F3EC; background: #1B1917; transition: background 0.7s ease; }
+    .journey-section[data-stage="1"] { background: #24211E; }
+    .journey-section[data-stage="2"] { background: #36414C; }
+    .journey-section[data-stage="3"] { background: #4F6578; }
+    .journey-section[data-stage="4"] { background: #7D98AC; }
 
-    /* Tactile Architectural Lamp Stage */
-    .object-stage {
-      position: relative;
-      background: linear-gradient(165deg, #241F1B 0%, #151311 100%);
-      border-radius: var(--radius-xl);
-      min-height: 490px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 44px 28px 54px;
-      overflow: hidden;
-      box-shadow: 0 28px 60px rgba(28, 26, 23, 0.14);
-    }
+    .journey-layout { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 880px) { .journey-layout { grid-template-columns: 1fr 1fr; gap: 64px; } }
+    .journey-sticky { position: relative; }
+    @media (min-width: 880px) { .journey-sticky { position: sticky; top: 104px; } }
+    .journey-title-italic { font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 300; margin-bottom: 12px; color: #FDFBF7; }
+    .journey-arc { width: 100%; height: 120px; margin: 18px 0; }
 
-    .stage-caption {
-      position: absolute;
-      top: 24px;
-      right: 26px;
-      left: 26px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      color: rgba(246, 243, 236, 0.55);
-      letter-spacing: 0.04em;
-    }
-
-    .lamp-assembly {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .glass-dome {
-      position: relative;
-      width: 144px;
-      height: 188px;
-      border-radius: 72px 72px 26px 26px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,235,205,0.05) 65%, rgba(232,162,84,0.18) 100%);
-      border: 1px solid rgba(255, 244, 228, 0.22);
-      box-shadow:
-        inset 0 12px 26px rgba(255, 255, 255, 0.12),
-        inset 0 -28px 42px rgba(232, 162, 84, 0.35);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 24px;
-      backdrop-filter: blur(3px);
-    }
-
-    .inner-filament {
-      width: 58px;
-      height: 86px;
-      border-radius: 40px 40px 18px 18px;
-      background: radial-gradient(circle at 50% 68%, #FFE6BA 0%, #EE9F4B 55%, rgba(232,135,53,0) 100%);
-      filter: blur(3px);
-      animation: innerBreath 7.5s ease-in-out infinite;
-    }
-
-    .lamp-base {
-      width: 132px;
-      height: 24px;
-      margin-top: -4px;
-      border-radius: 6px 6px 16px 16px;
-      background: linear-gradient(90deg, #3A332C 0%, #52483E 50%, #2C2621 100%);
-      border-top: 1px solid rgba(255, 230, 195, 0.25);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    .floor-ripples {
-      position: relative;
-      width: 320px;
-      height: 92px;
-      margin-top: -12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .floor-glow {
-      position: absolute;
-      width: 270px;
-      height: 68px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(238, 164, 82, 0.52) 0%, rgba(214, 124, 48, 0.2) 52%, rgba(21, 19, 17, 0) 78%);
-      animation: floorRipple 7.5s ease-in-out infinite;
-    }
-
-    .floor-ring-1,
-    .floor-ring-2 {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(242, 184, 114, 0.28);
-      animation: expandRing 7.5s ease-in-out infinite;
-    }
-
-    .floor-ring-1 {
-      width: 210px;
-      height: 48px;
-    }
-
-    .floor-ring-2 {
-      width: 295px;
-      height: 70px;
-      border-color: rgba(242, 184, 114, 0.14);
-      animation-delay: 0.5s;
-    }
-
-    @keyframes innerBreath {
-      0%, 100% { transform: scaleY(0.76) scaleX(0.86); opacity: 0.55; }
-      45% { transform: scaleY(1.12) scaleX(1.08); opacity: 1; }
-    }
-
-    @keyframes floorRipple {
-      0%, 100% { transform: scale(0.8); opacity: 0.5; }
-      45% { transform: scale(1.18); opacity: 0.98; }
-    }
-
-    @keyframes expandRing {
-      0%, 100% { transform: scale(0.84); opacity: 0.22; }
-      45% { transform: scale(1.12); opacity: 0.7; }
-    }
-
-    .stage-footer {
-      margin-top: 12px;
-      font-size: 0.9rem;
-      color: rgba(246, 243, 236, 0.68);
-      text-align: center;
-      font-weight: 300;
-    }
-
-    /* Calm Tech Pillar Strip */
-    .pillars-bar {
-      border-top: 1px solid var(--border-warm);
-      border-bottom: 1px solid var(--border-warm);
-      padding: 26px 0;
-      background: rgba(236, 230, 218, 0.45);
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      text-align: center;
-    }
-
-    @media (min-width: 760px) {
-      .pillars-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .pillar-item span {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .pillar-item small {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      font-weight: 400;
-    }
-
-    /* Editorial Sections */
-    .section-light {
-      padding: 96px 0;
-    }
-
-    .section-sand {
-      padding: 96px 0;
-      background-color: var(--bg-sand);
-    }
-
-    .section-night {
-      padding: 104px 0;
-      background-color: var(--bg-night);
-      color: var(--bg-linen);
-    }
-
-    .section-header {
-      margin-bottom: 44px;
-    }
-
-    h2 {
-      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
-      font-weight: 400;
-      line-height: 1.24;
-      letter-spacing: -0.015em;
-      margin-bottom: 20px;
-    }
-
-    .prose-block p {
-      font-size: 1.14rem;
-      font-weight: 300;
-      color: var(--ink-soft);
-      margin-bottom: 20px;
-      line-height: 1.82;
-    }
-
-    .editorial-quote {
-      margin-top: 32px;
-      padding: 28px 32px;
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-warm);
-      font-size: 1.22rem;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .split-editorial {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    @media (min-width: 860px) {
-      .split-editorial {
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 64px;
-      }
-    }
-
-    /* Dark Immersive Biofeedback Section */
-    .section-night h2 {
-      color: #FDFBF7;
-    }
-
-    .section-night .lead-night {
-      font-size: 1.16rem;
-      font-weight: 300;
-      color: rgba(246, 243, 236, 0.76);
-      max-width: 680px;
-      margin-bottom: 48px;
-    }
-
-    .steps-trio {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 880px) {
-      .steps-trio {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .night-card {
-      background: var(--bg-night-soft);
+    .lamp-card {
+      background: #181614;
       border: 1px solid var(--border-night);
-      border-radius: var(--radius-lg);
-      padding: 34px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    .step-index {
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      color: var(--amber-glow);
-      font-weight: 600;
+      border-radius: 18px;
+      overflow: hidden;
       margin-bottom: 18px;
     }
-
-    .night-card h3 {
-      font-size: 1.28rem;
-      font-weight: 500;
-      color: #FDFBF7;
-      margin-bottom: 14px;
-      line-height: 1.38;
-    }
-
-    .night-card p {
-      font-size: 1.03rem;
-      font-weight: 300;
-      color: rgba(246, 243, 236, 0.72);
-      line-height: 1.75;
-    }
-
-    /* Modes Section */
-    .modes-duo {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      margin-top: 36px;
-    }
-
-    @media (min-width: 820px) {
-      .modes-duo {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .clean-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-lg);
-      padding: 38px 34px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .clean-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(28, 26, 23, 0.05);
-    }
-
-    .mode-tag {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--terracotta);
-      background: rgba(184, 107, 53, 0.1);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 16px;
-    }
-
-    .clean-card h3 {
-      font-size: 1.34rem;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 12px;
-      line-height: 1.35;
-    }
-
-    .clean-card p {
-      font-size: 1.05rem;
-      font-weight: 300;
-      color: var(--ink-soft);
-    }
-
-    /* Origin Story */
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 52px 36px;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .story-card {
-        padding: 68px 72px;
-      }
-    }
-
-    .story-card p {
-      font-size: 1.2rem;
-      font-weight: 300;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      max-width: 660px;
-      margin: 0 auto;
-    }
-
-    /* Kit & Reservation Box */
-    .reserve-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 40px 28px;
-      box-shadow: 0 24px 60px rgba(28, 26, 23, 0.06);
-    }
-
-    @media (min-width: 860px) {
-      .reserve-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 56px;
-        padding: 56px 56px;
-        align-items: center;
-      }
-    }
-
-    .kit-items {
-      list-style: none;
-      margin: 24px 0 32px;
-      border-top: 1px solid var(--border-warm);
-    }
-
-    .kit-items li {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border-warm);
-      font-size: 1.08rem;
-      font-weight: 400;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .kit-items li::after {
-      content: "כלול";
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      background: var(--bg-linen);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .price-amount {
-      font-size: 2.2rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-
-    .price-label {
-      font-size: 1rem;
-      color: var(--ink-muted);
-      font-weight: 400;
-    }
-
-    .form-panel {
-      background: var(--bg-linen);
-      padding: 34px 28px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-warm);
-    }
-
-    .form-panel h3 {
-      font-size: 1.28rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-
-    .form-panel .form-sub {
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      margin-bottom: 22px;
-    }
-
-    .lead-form {
-      display: grid;
-      gap: 14px;
-    }
-
-    .lead-form input {
+    .lamp-card img {
       width: 100%;
-      padding: 15px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(28, 26, 23, 0.16);
-      background: #FFFFFF;
-      color: var(--ink);
-      font-family: 'Assistant', sans-serif;
-      font-size: 1.03rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
     }
 
-    .lead-form input:focus {
-      outline: none;
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(184, 107, 53, 0.12);
-    }
+    .visual-widget { background: rgba(24, 26, 29, 0.45); border: 1px solid var(--border-night); border-radius: var(--radius-lg); padding: 24px; backdrop-filter: blur(8px); }
+    .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .metric-box { background: rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 18px; text-align: center; }
+    .metric-num { font-size: 2rem; font-weight: 600; display: block; }
+    .metric-lbl { font-size: 0.82rem; letter-spacing: 0.08em; opacity: 0.8; }
+    .tone-bar { margin-top: 14px; height: 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+    .tone-fill { width: 68%; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0.45), #FDFBF7); border-radius: var(--radius-pill); }
 
-    .lead-form button {
-      width: 100%;
-      margin-top: 6px;
-    }
+    .journey-steps { display: grid; gap: 22px; }
+    .journey-step { padding: 28px; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-night); opacity: 0.55; transform: translateY(12px); transition: opacity 0.45s ease, transform 0.45s ease, background 0.45s ease; }
+    .journey-step.is-active { opacity: 1; transform: translateY(0); background: rgba(255, 255, 255, 0.12); }
+    .journey-step h3 { font-size: 1.32rem; font-weight: 500; margin-bottom: 8px; color: #FDFBF7; }
+    .journey-step p { font-size: 1.04rem; font-weight: 300; color: rgba(246, 243, 236, 0.88); }
 
-    .form-status {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(56, 124, 86, 0.1);
-      color: #26593C;
-      font-size: 0.98rem;
-      font-weight: 500;
-      display: none;
-    }
+    .modes-duo { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+    @media (min-width: 820px) { .modes-duo { grid-template-columns: 1fr 1fr; } }
+    .clean-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-lg); padding: 32px 28px; }
+    .clean-card h3 { font-size: 1.28rem; font-weight: 500; margin-bottom: 10px; }
+    .clean-card p { font-size: 1.04rem; font-weight: 300; color: var(--ink-soft); }
 
-    footer {
-      padding: 44px 0 56px;
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      border-top: 1px solid var(--border-warm);
-    }
+    .story-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 48px 32px; text-align: center; }
+    .story-card p { font-size: 1.16rem; font-weight: 300; color: var(--ink-soft); max-width: 660px; margin: 0 auto; }
+
+    .reserve-grid { display: grid; grid-template-columns: 1fr; gap: 36px; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 26px; }
+    @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; align-items: center; } }
+    .kit-items { list-style: none; margin: 20px 0 24px; border-top: 1px solid var(--border-warm); }
+    .kit-items li { padding: 13px 0; border-bottom: 1px solid var(--border-warm); font-size: 1.05rem; }
+    .price-amount { font-size: 2.1rem; font-weight: 600; }
+    .form-panel { background: var(--bg-linen); padding: 30px 24px; border-radius: var(--radius-lg); border: 1px solid var(--border-warm); }
+    .lead-form { display: grid; gap: 13px; margin-top: 16px; }
+    .lead-form input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(28, 26, 23, 0.16); background: #fff; font-family: 'Assistant', sans-serif; font-size: 1.02rem; }
+    .form-status { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(56, 124, 86, 0.12); color: #235438; font-weight: 500; display: none; }
+
+    footer { padding: 40px 0 52px; text-align: center; font-size: 0.92rem; color: var(--ink-muted); border-top: 1px solid var(--border-warm); }
   </style>
 </head>
 <body>
-
   <div class="nav-wrap">
     <header>
-      <a href="#" class="brand">
-        <span class="brand-mark"></span>
-        <span class="brand-name">אדווה <span class="brand-en">Adva</span></span>
-      </a>
+      <a href="#" class="brand"><span class="brand-dot"></span><span>אדווה (Adva)</span></a>
       <nav class="nav-links">
         <a href="#science">המדע</a>
-        <a href="#how-it-works">איך זה עובד</a>
+        <a href="#journey">3 דקות עם אדווה</a>
         <a href="#modes">מצבי ויסות</a>
-        <a href="#story">הסיפור שלנו</a>
+        <a href="#story">הסיפור</a>
       </nav>
-      <a href="#reserve" class="btn-nav">שריון השקה · 349 ₪</a>
+      <a href="#reserve" class="btn-nav">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
     </header>
   </div>
 
   <main>
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Screen-Free Biofeedback · Co-Regulation</span>
-            <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-            <p class="hero-subtitle">
-              ויסות מערכת העצבים בזמן אמת – מנורת לילה שמסתנכרנת לשעון הדופק המצורף בערכה ומורידה עוררות פיזיולוגית, ללא ידיים וללא מסכים בחדר.
-            </p>
-            <div class="hero-prose">
-              <p>
-                נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.
-              </p>
-              <p>
-                אדווה היא מנורת ויסות לכם, האמא והאבא הטריים. התפקיד החדש של להיות הורה תופס את כולנו לצד האושר גם בנקודה של הרגשת אחריות גדולה, תהליך של ללמוד לטפל בתינוק ולהפוך לאמא ולאבא. זה קורה ברגע אחד, והמעבר הוא לא פשוט ולכן חשוב לשמור על עצמנו מווסתים ורגועים ככל שניתן, בשביל התינוק. ברגע שהאמא או האבא נרגעים הם חווים שינוי משמעותי בחוויית הטיפול: התינוק נרגע, "הרעש" מתמתן, וקל וברור יותר להבין מה הצורך המיידי שהוא זקוק לו. אדווה קיימת בדיוק בשביל לעזור לכם להרגע ולהתווסת, ודווקא ברגעים הקשים ביותר בזמן הזה, גם באמצע הלילה, היא נמצאת לצדכם.
-              </p>
-            </div>
-            <div class="hero-cta-group">
-              <a href="#reserve" class="btn-primary">לשריון ערכה מלאה במחיר השקה – 349 ₪</a>
-              <p class="cta-micro">
-                ערכה מוכנה לשימוש מיידי (כוללת מנורת ויסות + שעון דופק מסונכרן) – ללא צורך בטלפון או באפליקציה בחדר.
-              </p>
-            </div>
+        <div class="hero-content">
+          <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
+          <p class="hero-subtitle">ויסות מערכת העצבים בזמן אמת – מנורת ויסות שמסתנכרנת לחיישן הדופק המצורף בערכה ומורידה עוררות פיזיולוגית, ללא ידיים וללא מסכים בחדר.</p>
+          <div class="hero-prose">
+            <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
+            <p>אדווה היא מנורת ויסות לכם, האמא והאבא הטריים. התפקיד החדש של להיות הורה תופס את כולנו לצד האושר גם בנקודה של הרגשת אחריות גדולה, תהליך של ללמוד לטפל בתינוק ולהפוך לאמא ולאבא. זה קורה ברגע אחד, והמעבר הוא לא פשוט ולכן חשוב לשמור על עצמנו מווסתים ורגועים ככל שניתן, בשביל התינוק. ברגע שהאמא או האבא נרגעים הם חווים שינוי משמעותי בחוויית הטיפול: התינוק נרגע, "הרעש" מתמתן, וקל וברור יותר להבין מה הצורך המיידי שהוא זקוק לו. אדווה קיימת בדיוק בשביל לעזור לכם להרגע ולהתווסת, ודווקא ברגעים הקשים ביותר בזמן הזה, גם באמצע הלילה, היא נמצאת לצדכם.</p>
           </div>
-
-          <div class="object-stage" aria-hidden="true">
-            <div class="stage-caption">
-              <span>ADVA RESONANCE</span>
-              <span>CLOSED-LOOP BIOFEEDBACK</span>
-            </div>
-
-            <div class="lamp-assembly">
-              <div class="glass-dome">
-                <div class="inner-filament"></div>
-              </div>
-              <div class="lamp-base"></div>
-            </div>
-
-            <div class="floor-ripples">
-              <div class="floor-glow"></div>
-              <div class="floor-ring-1"></div>
-              <div class="floor-ring-2"></div>
-            </div>
-
-            <p class="stage-footer">
-              הקרנת אדוות אור חמות כלפי הרצפה · מסונכרנת לדופק בזמן אמת
-            </p>
+          <div class="cta-block">
+            <a href="#reserve" class="btn-primary">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
+            <span class="cta-note">ללא חיוב מיידי באתר – שמירת יחידה מהסבב הראשון ואישור פרטים לפני ייצור.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="pillars-bar">
-      <div class="container">
-        <div class="pillars-grid">
-          <div class="pillar-item">
-            <span>ללא מסכים בחדר</span>
-            <small>אפס אור כחול או אפליקציות בלילה</small>
-          </div>
-          <div class="pillar-item">
-            <span>ידיים פנויות לתינוק</span>
-            <small>סנכרון אוטומטי משעון הדופק בערכה</small>
-          </div>
-          <div class="pillar-item">
-            <span>הפעלה בנגיעת כף רגל</span>
-            <small>שקטה לחלוטין ומוצלת ממיטת התינוק</small>
-          </div>
-          <div class="pillar-item">
-            <span>מבוסס Co-Regulation</span>
-            <small>הרגעת התינוק דרך מערכת העצבים שלך</small>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section id="science" class="section-light">
+    <section id="science">
       <div class="container-narrow">
-        <div class="section-header">
-          <span class="eyebrow">הפיזיולוגיה של הרוגע</span>
-          <h2>המדע שבבסיס מנורת הויסות</h2>
-        </div>
+        <h2>המדע שבבסיס מנורת הויסות</h2>
         <div class="prose-block">
-          <p>
-            בפסיכולוגיה ובחקר המוח מוכר המונח Co-regulation (ויסות הדדי): בני אדם לא נרגעים לבד, אלא בשיתוף. בזכות מנגנוני שיקוף מוחיים ונוירוני מראה, הדבר שמרגיע את הילד יותר מכול הוא עד כמה האמא או האבא שמטפלים בו רגועים.
-          </p>
-          <p>
-            מחקרים בהתפתחות הילד (ובהם מחקריה של פרופ' רות פלדמן על סנכרון פיזיולוגי עם תינוקות) מראים שמערכות העצבים של האמא או האבא ושל התינוק מסתנכרנות זו עם זו בזמן מגע וטיפול: התינוק קולט את קצב הלב, הנשימה ומתח השרירים של מי שמחזיק אותו, ומגיב אליהם פיזיולוגית. כשקצב הלב והנשימה של האמא או האבא מואטים ומתייצבים – הגוף של התינוק מרפה ונרגע בעקבותיו.
-          </p>
+          <p>בפסיכולוגיה ובחקר המוח מוכר המונח Co-regulation (ויסות הדדי): בני אדם לא נרגעים לבד, אלא בשיתוף. בזכות מנגנוני שיקוף מוחיים ונוירוני מראה, הדבר שמרגיע את הילד יותר מכול הוא עד כמה האמא או האבא שמטפלים בו רגועים.</p>
+          <p>מחקרים בהתפתחות הילד (ובהם מחקריה של פרופ' רות פלדמן על סנכרון פיזיולוגי עם תינוקות) מראים שמערכות העצבים של האמא או האבא ושל התינוק מסתנכרנות זו עם זו בזמן מגע וטיפול: התינוק קולט את קצב הלב, הנשימה ומתח השרירים של מי שמחזיק אותו, ומגיב אליהם פיזיולוגית. כשקצב הלב והנשימה של האמא או האבא מואטים ומתייצבים – הגוף של התינוק מרפה ונרגע בעקבותיו.</p>
         </div>
-        <div class="editorial-quote">
-          בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.
+        <div class="editorial-quote">בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.</div>
+
+        <div class="science-tabs" role="tablist">
+          <button class="tab-btn active" data-horizon="3m">3 דקות</button>
+          <button class="tab-btn" data-horizon="3w">3 שבועות</button>
+          <button class="tab-btn" data-horizon="3mo">3 חודשים</button>
+        </div>
+
+        <div class="breath-stage">
+          <div class="breath-circle-wrap"><div class="breath-circle">שאיפה · האטה</div></div>
+          <div>
+            <h3 id="horizonTitle" style="font-size:1.3rem; margin-bottom:8px;">הגוף מגיב כמעט מיד</h3>
+            <p id="horizonText" style="color:var(--ink-soft); font-weight:300;">הנשימה מתייצבת, הדופק מואט וזרימת הדם משתפרת כשהמערכת עוברת להתאוששות. המתח יורד, החמצון מתאזן – ולעיתים מורגשת חמימות בכפות הידיים והרגליים.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="focus" class="section-sand">
+    <section class="section-sand">
       <div class="container">
         <div class="split-editorial">
-          <div>
-            <span class="eyebrow">שינוי נקודת המבט</span>
-            <h2>כשהכול סובב רק סביב התינוק – מפספסים את לב הפתרון</h2>
-          </div>
+          <h2>כשהכול סובב רק סביב התינוק – מפספסים את לב הפתרון</h2>
           <div class="prose-block">
-            <p>
-              כאמא ואבא, אנחנו מוקפים ביועצות שינה, יועצות הנקה ותזונה, נשות התפתחות ורופאים – כולם מייעצים, מציעים פתרונות ושמים תמיד את התינוק במרכז. אבל לפעמים זאת הטעות: לא תמיד שם מתחילה הבעיה ולא תמיד שם מסתיים הפתרון – לא פעם הפתרון מתחיל קודם כול אצל האמא או האבא.
-            </p>
-            <p>
-              כמה כסף השקעתם בניסיונות האלו עד היום? שווה לנסות פתרון קל לשימוש וזול בהרבה, שנותן ערך כבר מהשנייה הראשונה.
-            </p>
+            <p>כאמא ואבא, אנחנו מוקפים ביועצות שינה, יועצות הנקה ותזונה, נשות התפתחות ורופאים – כולם מייעצים, מציעים פתרונות ושמים תמיד את התינוק במרכז. אבל לפעמים זאת הטעות: לא תמיד שם מתחילה הבעיה ולא תמיד שם מסתיים הפתרון – לא פעם הפתרון מתחיל קודם כול אצל האמא או האבא.</p>
+            <p>כמה כסף השקעתם בניסיונות האלו עד היום? שווה לנסות פתרון קל לשימוש וזול בהרבה, שנותן ערך כבר מהשנייה הראשונה.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section-night">
+    <section id="journey" class="journey-section" data-stage="1">
       <div class="container">
-        <span class="eyebrow" style="color: var(--amber-glow);">Real-Time Heart-Rate Biofeedback</span>
-        <h2>איך אדווה עובדת (ביופידבק דופק בזמן אמת)</h2>
-        <p class="lead-night">
-          בניגוד למנורות נשימה רגילות שמהבהבות בקצב גנרי וקבוע (שעלול להלחיץ גוף דרוך), אדווה פועלת בלולאה סגורה (Closed-loop) עם הלב שלכם:
-        </p>
+        <div class="journey-layout">
+          <div class="journey-sticky">
+            <div class="journey-title-italic">3 דקות עם אדווה</div>
+            <p style="opacity:0.85; font-weight:300;">רוגע הוא לא רק תחושה – זה מצב שהגוף יכול ללמוד. בכל נשימה מאמנים את מערכת העצבים להתאפס מהר יותר ולהישאר מאוזנת לאורך זמן.</p>
 
-        <div class="steps-trio">
-          <div class="night-card">
-            <span class="step-index">01 · WEAR</span>
-            <h3>שעון דופק מסונכרן על היד – והידיים פנויות לתינוק</h3>
-            <p>
-              עונדים את שעון הדופק המגיע בערכה – הוא מתחבר אוטומטית למנורה וקורא את הדופק שלכם בשקט בזמן אמת, בלי להחזיק חיישן ביד ובלי לפתוח אפליקציה בטלפון. (תומכת גם בחיבור ישיר לשעוני דופק קיימים תואמי BLE).
-            </p>
+            <div class="lamp-card">
+              <img src="lamp.gif" alt="מנורת אדווה מקרינה אדוות אור שקטות על הרצפה" />
+            </div>
+
+            <svg class="journey-arc" viewBox="0 0 400 120" fill="none" aria-hidden="true">
+              <path d="M 16 104 Q 200 14 384 104" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+              <circle id="arcNode" cx="80" cy="70" r="8" fill="#FDFBF7" />
+              <line id="arcDash" x1="80" y1="70" x2="80" y2="120" stroke="rgba(255,255,255,0.45)" stroke-dasharray="4 4" />
+            </svg>
+
+            <div class="visual-widget">
+              <div class="metrics-row">
+                <div class="metric-box"><span class="metric-num" id="hrValue">78</span><span class="metric-lbl">HEART RATE</span></div>
+                <div class="metric-box"><span class="metric-num" id="hrvValue">54</span><span class="metric-lbl">HRV BASELINE</span></div>
+              </div>
+              <div class="tone-bar"><div class="tone-fill" id="toneFill"></div></div>
+            </div>
+
+            <div class="cta-block on-dark">
+              <a href="#reserve" class="btn-primary" style="background:#FDFBF7; color:#1C1A17;">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
+              <span class="cta-note">שמירת מקום לסבב הראשון – נעדכן לפני תחילת הייצור ללא חיוב כעת.</span>
+            </div>
           </div>
 
-          <div class="night-card">
-            <span class="step-index">02 · RESONATE</span>
-            <h3>אדוות אור שקטות על הרצפה (ביופידבק מותאם אישית)</h3>
-            <p>
-              המנורה מונחת על הרצפה לידכם ומקרינה אדוות אור חמות שקוראות את הדופק הנוכחי שלכם, מתאימות את עצמן לקצב שלכם באותו רגע, ומאטות בהדרגה יחד עם תגובת הגוף והנשימה שלכם – בלי מאמץ ובלי תחושת מחנק.
-            </p>
-          </div>
-
-          <div class="night-card">
-            <span class="step-index">03 · REST</span>
-            <h3>פעולה שקטה ומיסוך אור ממוקד</h3>
-            <p>
-              המנורה נדלקת בנגיעה קלה של כף הרגל, פועלת ללא מנוע מרעיש וללא צורך בטלפון, ומכוונת את האור כלפי מטה לרצפה שלידכם כדי לא לסנוור או להפריע לתינוק.
-            </p>
+          <div class="journey-steps">
+            <article class="journey-step is-active" data-stage="1" data-hr="78" data-hrv="54" data-tone="32%" data-x="80" data-y="70">
+              <h3>התחלת סשן</h3>
+              <p>אדווה משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.</p>
+            </article>
+            <article class="journey-step" data-stage="2" data-hr="71" data-hrv="66" data-tone="48%" data-x="155" data-y="50">
+              <h3>תוך דקה</h3>
+              <p>הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור החמות מלוות אתכם לתוך קצב רגוע.</p>
+            </article>
+            <article class="journey-step" data-stage="3" data-hr="66" data-hrv="78" data-tone="68%" data-x="245" data-y="50">
+              <h3>תוך 2 דקות</h3>
+              <p>הדופק יורד, שונות קצב הלב (HRV) עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב שקט ועמוק.</p>
+            </article>
+            <article class="journey-step" data-stage="4" data-hr="62" data-hrv="84" data-tone="84%" data-x="325" data-y="76">
+              <h3>תוך 3 דקות</h3>
+              <p>ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר, ונפתח מרווח לנשימה.</p>
+            </article>
+            <article class="journey-step" data-stage="4" data-hr="60" data-hrv="86" data-tone="90%" data-x="365" data-y="96">
+              <h3>סיום סשן</h3>
+              <p>מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי להחזיק טלפון ובלי להציף את חדר התינוק במסכים.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="modes" class="section-light">
+    <section id="modes">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">מותאם למציאות הלילית</span>
-          <h2>מתי אדווה נמצאת שם בשבילכם (שני מצבי ויסות)</h2>
-        </div>
-
+        <h2>בניית קו בסיס – בלי מסכים בחדר</h2>
+        <p style="color:var(--ink-soft); font-weight:300; max-width:720px;">אדווה עובדת בעצמה בלי טלפון בחדר השינה. רגעים קטנים מצטברים לשינוי גדול: התאמה אוטומטית לקצב הגוף שלכם, עיצוב שלא מתחרה על תשומת הלב, ותמיכה בשני מצבי הלילה:</p>
         <div class="modes-duo">
           <div class="clean-card">
-            <span class="mode-tag">Parent-Baby Co-Regulation</span>
             <h3>ויסות הדדי בזמן הבכי והטיפול</h3>
-            <p>
-              כשאתם מחזיקים תינוק בוכה באמצע הלילה והדופק שלכם מזנק, אדוות האור על הרצפה נותנות לכם עוגן פיזיולוגי שקט. כשמערכת העצבים שלכם יורדת מדריכות לרוגע – התינוק שעל הידיים שלכם מתווסת יחד איתכם.
-            </p>
+            <p>כשאתם מחזיקים תינוק בוכה באמצע הלילה והדופק שלכם מזנק, אדוות האור על הרצפה נותנות לכם עוגן פיזיולוגי שקט. כשמערכת העצבים שלכם יורדת מדריכות לרוגע – התינוק שעל הידיים שלכם מתווסת יחד איתכם.</p>
           </div>
-
           <div class="clean-card">
-            <span class="mode-tag">Nighttime Down-Regulation</span>
             <h3>הורדת עוררות וחזרה לשינה שלכם</h3>
-            <p>
-              גם אחרי שהתינוק נרדם, הגוף שלכם לעיתים נשאר מוצף אדרנלין והמוח לא נכבה. אדווה מלווה אתכם בהאטה הדרגתית של הדופק והנשימה במיטה, כדי שתוכלו להירדם חזרה מהר – בלי לגלול בטלפון בחושך.
-            </p>
+            <p>גם אחרי שהתינוק נרדם, הגוף שלכם לעיתים נשאר מוצף אדרנלין והמוח לא נכבה. אדווה מלווה אתכם בהאטה הדרגתית של הדופק והנשימה במיטה, כדי שתוכלו להירדם חזרה מהר – בלי לגלול בטלפון בחושך.</p>
           </div>
         </div>
       </div>
@@ -940,45 +310,36 @@
     <section id="story" class="section-sand">
       <div class="container-narrow">
         <div class="story-card">
-          <span class="eyebrow">הסיפור האישי</span>
           <h2>מאיפה אדווה נולדה</h2>
-          <p>
-            אדווה פותחה על ידי אמא שהתמודדה עם התקפי חרדה בזמן הטיפול בתינוק שלה בתקופת הקורונה, ובהמשך גם במהלך אזעקות בזמן המלחמות בשנים האחרונות – מתוך ההבנה שכשכולם מסביב שמים במרכז רק את התינוק, מה שבאמת חסר ברגע האמת הוא כלי פשוט וזמין שמרגיע קודם כול את האמא או את האבא.
-          </p>
+          <p>אדווה פותחה על ידי אמא שהתמודדה עם התקפי חרדה בזמן הטיפול בתינוק שלה בתקופת הקורונה, ובהמשך גם במהלך אזעקות בזמן המלחמות בשנים האחרונות – מתוך ההבנה שכשכולם מסביב שמים במרכז רק את התינוק, מה שבאמת חסר ברגע האמת הוא כלי פשוט וזמין שמרגיע קודם כול את האמא או את האבא.</p>
         </div>
       </div>
     </section>
 
-    <section id="reserve" class="section-light">
+    <section id="reserve">
       <div class="container">
         <div class="reserve-grid">
           <div>
-            <span class="eyebrow">מהדורת השקה ראשונה</span>
             <h2>מה בערכה</h2>
             <ul class="kit-items">
-              <li>מנורת ויסות ביופידבק אדווה</li>
-              <li>שעון דופק מסונכרן מראש למנורה</li>
-              <li>מדריך כיס מודפס לנשימה ולוויסות לילי להורים (לחוויה מלאה ללא מסכים)</li>
+              <li>מנורת ויסות ביופידבק אדווה (קומפקטית ומוצלת)</li>
+              <li>חיישן דופק אופטי זעיר ורך ללא מסך (מסונכרן מראש)</li>
+              <li>מדריך כיס מודפס לנשימה ולוויסות לילי להורים</li>
               <li>כבל טעינה USB-C</li>
             </ul>
-            <div class="price-row">
-              <span class="price-amount">349 ₪</span>
-              <span class="price-label">מחיר השקה · שריון מוקדם ללא חיוב כעת</span>
-            </div>
+            <div class="price-amount">349 ₪</div>
+            <p class="cta-note">מחיר השקה · רכישה מוקדמת ללא חיוב מיידי באתר</p>
           </div>
 
           <div class="form-panel">
-            <h3>שריון ערכה במחיר השקה</h3>
-            <p class="form-sub">השאירו פרטים ונעדכן אתכם ראשונים עם פתיחת המשלוחים.</p>
-
+            <h3>לרכישה מוקדמת במחיר השקה</h3>
+            <p class="cta-note">ניצור קשר לאישור פרטים והשלמת ההזמנה לפני תחילת הייצור.</p>
             <form class="lead-form" id="reserveForm">
               <input type="text" name="name" placeholder="שם מלא" required aria-label="שם מלא" />
-              <input type="tel" name="phone" placeholder="טלפון נייד (לעדכון בהשקה)" required aria-label="טלפון נייד" />
+              <input type="tel" name="phone" placeholder="טלפון נייד" required aria-label="טלפון נייד" />
               <input type="email" name="email" placeholder="אימייל (אופציונלי)" aria-label="אימייל" />
-              <button type="submit" class="btn-primary">השאירו פרטים לשריון</button>
-              <div class="form-status" id="formStatus">
-                תודה! הפרטים נשמרו לשריון מחיר ההשקה (349 ₪). נעדכן אתכם ראשונים.
-              </div>
+              <button type="submit" class="btn-primary">לרכישה מוקדמת במחיר השקה</button>
+              <div class="form-status" id="formStatus">הפרטים נשמרו לרכישה מוקדמת במחיר השקה (349 ₪). ניצור קשר לפני פתיחת הסבב.</div>
             </form>
           </div>
         </div>
@@ -986,35 +347,54 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © 2026 אדווה (Adva) – כל הזכויות שמורות.
-    </div>
-  </footer>
+  <footer><div class="container">© 2026 אדווה (Adva) – כל הזכויות שמורות.</div></footer>
 
   <script>
-    // הכניסי כאן כתובת Formspree או Google Apps Script כדי שהלידים יישמרו באמת
-    const FORM_ENDPOINT = "";
+    const horizonData = {
+      "3m": { title: "הגוף מגיב כמעט מיד", text: "הנשימה מתייצבת, הדופק מואט וזרימת הדם משתפרת כשהמערכת עוברת להתאוששות. המתח יורד, החמצון מתאזן – ולעיתים מורגשת חמימות בכפות הידיים והרגליים." },
+      "3w": { title: "התרגול נבנה לאורך זמן", text: "רגעים קטנים מצטברים: קו הבסיס של מערכת העצבים נעשה גמיש יותר, והמעבר מדריכות לרוגע בלילה דורש פחות מאמץ." },
+      "3mo": { title: "יציבות עמוקה יותר בשגרה", text: "ההתאמה האישית ממשיכה ללוות אתכם בלי להעמיס מסכים בחדר – עוגן שקט להורה ולתינוק." }
+    };
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = horizonData[btn.dataset.horizon];
+        document.getElementById("horizonTitle").textContent = item.title;
+        document.getElementById("horizonText").textContent = item.text;
+      });
+    });
 
+    const journeySection = document.getElementById("journey");
+    const steps = document.querySelectorAll(".journey-step");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        steps.forEach((s) => s.classList.remove("is-active"));
+        el.classList.add("is-active");
+        journeySection.dataset.stage = el.dataset.stage;
+        document.getElementById("hrValue").textContent = el.dataset.hr;
+        document.getElementById("hrvValue").textContent = el.dataset.hrv;
+        document.getElementById("toneFill").style.width = el.dataset.tone;
+        const node = document.getElementById("arcNode");
+        const dash = document.getElementById("arcDash");
+        node.setAttribute("cx", el.dataset.x); node.setAttribute("cy", el.dataset.y);
+        dash.setAttribute("x1", el.dataset.x); dash.setAttribute("y1", el.dataset.y); dash.setAttribute("x2", el.dataset.x);
+      });
+    }, { threshold: 0.55 });
+    steps.forEach((s) => observer.observe(s));
+
+    const FORM_ENDPOINT = "";
     const form = document.getElementById("reserveForm");
     const statusEl = document.getElementById("formStatus");
-
-    form.addEventListener("submit", async function (e) {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const formData = new FormData(form);
-
       if (FORM_ENDPOINT) {
         try {
-          await fetch(FORM_ENDPOINT, {
-            method: "POST",
-            body: formData,
-            headers: { "Accept": "application/json" }
-          });
-        } catch (err) {
-          console.error("Form submission error:", err);
-        }
+          await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        } catch (err) { console.error(err); }
       }
-
       form.reset();
       statusEl.style.display = "block";
     });
