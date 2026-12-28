@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>אדווה (Adva) | 3 דקות עם אדווה – מנורת ויסות וביופידבק</title>
-  <meta name="description" content="אדווה – מנורת ויסות קומפקטית ללילה המסתנכרנת לחיישן דופק זעיר בערכה ומקרינה אדוות אור שקטות על הרצפה, ללא ידיים וללא מסכים." />
+  <title>אדווה (Adva) | 3 דקות עם אדווה – מנורת ויסות וביופידבק להורים טריים</title>
+  <meta name="description" content="תינוק רגוע מתחיל באמא ואבא רגועים. אדווה – מנורת ויסות קומפקטית ללילה המסתנכרנת לחיישן דופק זעיר בערכה ומקרינה אדוות אור שקטות על הרצפה, ללא ידיים וללא מסכים." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet" />
@@ -59,47 +59,67 @@
       padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.93rem; font-weight: 500; white-space: nowrap;
     }
 
+    /* Hero - Full-bleed Ohm-style visibility */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 90vh;
       display: flex;
       align-items: flex-end;
-      padding: 48px 0 44px;
+      padding: 56px 0 48px;
       overflow: hidden;
       color: #FFFFFF;
-      background-color: #EAE4D9;
     }
     .hero-bg {
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(20, 18, 15, 0.28) 0%, rgba(20, 18, 15, 0.03) 38%, rgba(20, 18, 15, 0.06) 68%, rgba(20, 18, 15, 0.58) 100%),
+        linear-gradient(180deg, rgba(20, 18, 15, 0.34) 0%, rgba(20, 18, 15, 0.04) 38%, rgba(20, 18, 15, 0.08) 68%, rgba(20, 18, 15, 0.62) 100%),
         url('ADVAMASH.jpg');
       background-size: cover;
-      background-position: center 56%;
-      transform: scale(0.96);
-      transform-origin: center 62%;
-      border-radius: 0;
+      background-position: center 72%;
       z-index: 0;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-content { position: relative; z-index: 1; width: 100%; }
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+    @media (min-width: 900px) {
+      .hero-bottom-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
     h1 {
       font-size: clamp(2.4rem, 5vw, 3.85rem);
       font-weight: 400;
       line-height: 1.12;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       color: #FFFFFF;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
     }
     .hero-subtitle {
       font-size: clamp(1.12rem, 1.9vw, 1.28rem);
       font-weight: 400;
       margin-bottom: 0;
       padding-right: 16px;
-      border-right: 2px solid rgba(255, 255, 255, 0.85);
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
     }
+    .hero-card {
+      background: rgba(24, 22, 19, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 22px 24px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-prose p { font-size: 0.98rem; font-weight: 300; color: rgba(255, 255, 255, 0.9); margin-bottom: 10px; }
+    .hero-prose p:last-child { margin-bottom: 0; }
 
     .cta-block { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .btn-primary {
@@ -108,10 +128,13 @@
       font-size: 1.06rem; font-weight: 500; text-decoration: none; padding: 14px 30px;
       border-radius: var(--radius-pill); border: none; cursor: pointer; transition: all 0.22s ease;
     }
-    .hero .btn-primary { background: #FFFFFF; color: #1C1A17; }
+    .hero .btn-primary {
+      background: #FFFFFF;
+      color: #1C1A17;
+    }
     .btn-primary:hover { background: var(--terracotta); color: #fff; transform: translateY(-1px); }
     .cta-note { font-size: 0.92rem; color: var(--ink-muted); }
-    .hero .cta-note { color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+    .hero .cta-note { color: rgba(255, 255, 255, 0.82); }
 
     section { padding: 84px 0; }
     .section-sand { background: var(--bg-sand); }
@@ -121,19 +144,22 @@
     .science-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
     @media (min-width: 900px) { .science-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; } }
     .science-side-media {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 10px;
-      box-shadow: 0 18px 40px rgba(28, 26, 23, 0.06);
+      background: transparent;
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
     }
     .science-side-media img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      border-radius: 18px;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
       display: block;
     }
+
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
     /* =====================================================================
@@ -165,47 +191,168 @@
       margin: 0 auto;
     }
 
-    .ohm-top-row { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-    @media (min-width: 820px) { .ohm-top-row { grid-template-columns: 1.05fr 0.95fr; gap: 48px; } }
+    .ohm-top-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .ohm-top-row {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+    }
 
-    .ohm-title { font-family: 'Frank Ruhl Libre', 'Assistant', serif; font-size: clamp(2.1rem, 4.2vw, 3.3rem); font-weight: 400; line-height: 1.1; color: #FFFFFF; }
-    .ohm-title em { font-style: italic; font-weight: 400; }
+    .ohm-title {
+      font-family: 'Frank Ruhl Libre', 'Assistant', serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+    .ohm-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
 
-    .ohm-copy-block h3 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); font-weight: 500; color: #FFFFFF; margin-bottom: 10px; }
-    .ohm-copy-block p { font-size: 1.08rem; font-weight: 300; color: rgba(244, 245, 246, 0.88); max-width: 520px; }
+    .ohm-copy-block h3 {
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      font-weight: 500;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .ohm-copy-block p {
+      font-size: 1.08rem;
+      font-weight: 300;
+      color: rgba(244, 245, 246, 0.88);
+      max-width: 520px;
+    }
 
-    .ohm-track-wrap { position: relative; width: 100%; margin: 28px 0 18px; }
-    .ohm-track-svg { width: 100%; height: 84px; display: block; overflow: visible; }
-    .ohm-stem { position: absolute; top: 0; bottom: 0; width: 1px; border-right: 1px dashed rgba(255, 255, 255, 0.45); transform: translateX(50%); pointer-events: none; }
+    /* Curved Timeline Track */
+    .ohm-track-wrap {
+      position: relative;
+      width: 100%;
+      margin: 28px 0 18px;
+    }
+    .ohm-track-svg {
+      width: 100%;
+      height: 84px;
+      display: block;
+      overflow: visible;
+    }
+    .ohm-stem {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.45);
+      transform: translateX(50%);
+      pointer-events: none;
+    }
 
-    .ohm-stage { display: flex; justify-content: center; align-items: center; min-height: 250px; padding-bottom: 16px; }
-    .stage-panel { display: none; width: 100%; max-width: 520px; animation: fadePanel 0.45s ease; }
+    /* Visual Stage Below Curve */
+    .ohm-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+      padding-bottom: 16px;
+    }
+
+    .stage-panel {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      animation: fadePanel 0.45s ease;
+    }
     .stage-panel.is-active { display: block; }
-    @keyframes fadePanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .lamp-photo-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-dark); background: #161514; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-    .lamp-photo-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .lamp-photo-frame {
+      border-radius: 0;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    .lamp-photo-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 0;
+      border: none;
+      display: block;
+    }
 
-    .wave-card { background: rgba(34, 36, 39, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 22px; backdrop-filter: blur(8px); }
+    .wave-card {
+      background: rgba(34, 36, 39, 0.72);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
     .wave-card svg { width: 100%; height: 150px; display: block; }
 
-    .metrics-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .metric-tile { background: rgba(45, 51, 58, 0.78); border: 1px solid var(--border-dark); border-radius: 14px; padding: 28px 20px; text-align: center; }
-    .metric-big { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 300; line-height: 1.05; color: #FFFFFF; display: block; margin-top: 8px; }
-    .metric-sub { font-size: 0.78rem; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.72); margin-top: 10px; display: block; }
+    .metrics-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .metric-tile {
+      background: rgba(45, 51, 58, 0.78);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .metric-big {
+      font-size: clamp(2.6rem, 5vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: #FFFFFF;
+      display: block;
+      margin-top: 8px;
+    }
+    .metric-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 10px;
+      display: block;
+    }
 
-    .vagal-card { background: rgba(65, 76, 86, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 26px 28px; }
+    .vagal-card {
+      background: rgba(65, 76, 86, 0.72);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 26px 28px;
+    }
     .vagal-title { font-size: 1.35rem; font-weight: 400; color: #FFF; margin-bottom: 26px; }
     .vagal-bar-line { position: relative; height: 2px; background: rgba(255, 255, 255, 0.35); margin: 18px 0 22px; }
-    .vagal-fill { position: absolute; top: -11px; height: 24px; border-radius: 6px; background: linear-gradient(90deg, rgba(167, 186, 200, 0.35), rgba(220, 232, 240, 0.85)); border-right: 1.5px solid #FFF; border-left: 1.5px solid #FFF; transition: all 0.5s ease; }
+    .vagal-fill {
+      position: absolute; top: -11px; height: 24px; border-radius: 6px;
+      background: linear-gradient(90deg, rgba(167, 186, 200, 0.35), rgba(220, 232, 240, 0.85));
+      border-right: 1.5px solid #FFF; border-left: 1.5px solid #FFF;
+      transition: all 0.5s ease;
+    }
     .vagal-labels { display: flex; justify-content: space-between; font-size: 0.82rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.78); }
 
+    /* Invisible Scroll Triggers for Each Phase */
     .ohm-triggers { position: relative; z-index: 2; }
     .ohm-trigger { height: 78vh; pointer-events: none; }
 
-    .ohm-mid-cta { position: relative; z-index: 5; max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+    .ohm-mid-cta {
+      position: relative; z-index: 5;
+      max-width: 1120px; margin: 0 auto; padding: 0 24px 72px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+    }
     .ohm-mid-cta .cta-note { color: rgba(28, 26, 23, 0.82); font-weight: 500; }
 
+    /* Modes, Story, Reserve */
     .modes-duo { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
     @media (min-width: 820px) { .modes-duo { grid-template-columns: 1fr 1fr; } }
     .clean-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-lg); padding: 30px 28px; }
@@ -226,6 +373,13 @@
     .form-status { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(56, 124, 86, 0.12); color: #235438; font-weight: 500; display: none; }
 
     footer { padding: 40px 0 52px; text-align: center; font-size: 0.92rem; color: var(--ink-muted); border-top: 1px solid var(--border-warm); }
+
+    main img, section img, aside img {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
   </style>
 </head>
 <body>
@@ -248,11 +402,19 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content">
-          <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-          <p class="hero-subtitle">מנורת ויסות ביופידבק שמקרינה אדוות אור שקטות על הרצפה – ללא מסכים בחדר.</p>
-          <div class="cta-block">
-            <a href="#reserve" class="btn-primary">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
-            <span class="cta-note">ללא חיוב מיידי באתר – שמירת יחידה מהסבב הראשון ואישור פרטים לפני ייצור.</span>
+          <div class="hero-bottom-grid">
+            <div>
+              <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
+              <p class="hero-subtitle">ויסות מערכת העצבים בזמן אמת – מנורת ויסות שמסתנכרנת לחיישן הדופק המצורף בערכה ומורידה עוררות פיזיולוגית, ללא ידיים וללא מסכים בחדר.</p>
+              <div class="cta-block">
+                <a href="#reserve" class="btn-primary">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
+                <span class="cta-note">ללא חיוב מיידי באתר – שמירת יחידה מהסבב הראשון ואישור פרטים לפני ייצור.</span>
+              </div>
+            </div>
+            <div class="hero-card hero-prose">
+              <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
+              <p>אדווה קיימת בדיוק בשביל לעזור לכם להירגע ולהתווסת – גם באמצע הלילה – כדי שהתינוק ירגיש את השקט שלכם.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -280,8 +442,8 @@
 
     <section id="scene-preview" class="section-sand" style="padding: 56px 0;">
       <div class="container">
-        <div class="science-side-media" style="max-width: 960px; margin: 0 auto;">
-          <img src="adva-resting-hero.jpg" alt="אמא נחה על הספה בסלון נורדי עם מוניטור תינוק, קפה ומנורת אדווה המקרינה אדוות אור" />
+        <div style="max-width: 960px; margin: 0 auto;">
+          <img src="adva-resting-hero.jpg" alt="אמא נחה על הספה בסלון נורדי עם מוניטור תינוק, קפה ומנורת אדווה המקרינה אדוות אור" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:0; border:none; box-shadow:none; display:block;" />
         </div>
       </div>
     </section>
@@ -307,12 +469,14 @@
         </div>
 
         <div class="ohm-stage">
+          <!-- Phase 0: Lamp photo -->
           <div class="stage-panel is-active" data-panel="0">
             <div class="lamp-photo-frame">
               <img src="lamp.gif" alt="מנורת אדווה מקרינה אדוות אור שקטות על הרצפה" />
             </div>
           </div>
 
+          <!-- Phase 1: Sine wave resonance -->
           <div class="stage-panel" data-panel="1">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -324,6 +488,7 @@
             </div>
           </div>
 
+          <!-- Phase 2: HR 66 / HRV 78 -->
           <div class="stage-panel" data-panel="2">
             <div class="metrics-pair">
               <div class="metric-tile">
@@ -339,6 +504,7 @@
             </div>
           </div>
 
+          <!-- Phase 3: Calm step curve -->
           <div class="stage-panel" data-panel="3">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -350,6 +516,7 @@
             </div>
           </div>
 
+          <!-- Phase 4 & 5: Vagal Tone -->
           <div class="stage-panel" data-panel="4">
             <div class="vagal-card">
               <div class="vagal-title">Vagal Tone</div>
@@ -443,12 +610,58 @@
 
   <script>
     const phases = [
-      { heading: "התחלת סשן", body: "אדווה משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.", panel: 0, x: 120, y: 54, stemPct: "12%" },
-      { heading: "תוך דקה", body: "הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור והסנכרון מלווים אתכם לתוך זרימה.", panel: 1, x: 290, y: 35, stemPct: "29%" },
-      { heading: "תוך 2 דקות", body: "הדופק יורד, שונות קצב הלב עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב רגוע.", panel: 2, x: 495, y: 25, stemPct: "49.5%" },
-      { heading: "תוך 3 דקות", body: "ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר.", panel: 3, x: 705, y: 35, stemPct: "70.5%" },
-      { heading: "סיום סשן", body: "מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי טלפון ובלי מסכים בחדר התינוק.", panel: 4, x: 845, y: 52, stemPct: "84.5%", fillRight: "46%", fillWidth: "22%" },
-      { heading: "בניית קו בסיס – בלי מסכים", body: "בכל ערב ובכל לילה הגוף מתאפס מהר יותר. אדווה עובדת בעצמה בחדר, ללא אפליקציה שמתחרה על תשומת הלב.", panel: 4, x: 935, y: 66, stemPct: "93.5%", fillRight: "32%", fillWidth: "36%" }
+      {
+        heading: "התחלת סשן",
+        body: "אדווה משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.",
+        panel: 0,
+        x: 120,
+        y: 54,
+        stemPct: "12%"
+      },
+      {
+        heading: "תוך דקה",
+        body: "הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור והסנכרון מלווים אתכם לתוך זרימה.",
+        panel: 1,
+        x: 290,
+        y: 35,
+        stemPct: "29%"
+      },
+      {
+        heading: "תוך 2 דקות",
+        body: "הדופק יורד, שונות קצב הלב עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב רגוע.",
+        panel: 2,
+        x: 495,
+        y: 25,
+        stemPct: "49.5%"
+      },
+      {
+        heading: "תוך 3 דקות",
+        body: "ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר.",
+        panel: 3,
+        x: 705,
+        y: 35,
+        stemPct: "70.5%"
+      },
+      {
+        heading: "סיום סשן",
+        body: "מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי טלפון ובלי מסכים בחדר התינוק.",
+        panel: 4,
+        x: 845,
+        y: 52,
+        stemPct: "84.5%",
+        fillRight: "46%",
+        fillWidth: "22%"
+      },
+      {
+        heading: "בניית קו בסיס – בלי מסכים",
+        body: "בכל ערב ובכל לילה הגוף מתאפס מהר יותר. אדווה עובדת בעצמה בחדר, ללא אפליקציה שמתחרה על תשומת הלב.",
+        panel: 4,
+        x: 935,
+        y: 66,
+        stemPct: "93.5%",
+        fillRight: "32%",
+        fillWidth: "36%"
+      }
     ];
 
     const sectionEl = document.getElementById("journey");
@@ -466,16 +679,27 @@
       sectionEl.dataset.phase = String(idx);
       headingEl.textContent = p.heading;
       bodyEl.textContent = p.body;
-      dotEl.setAttribute("cx", p.x); dotEl.setAttribute("cy", p.y);
-      haloEl.setAttribute("cx", p.x); haloEl.setAttribute("cy", p.y);
+      dotEl.setAttribute("cx", p.x);
+      dotEl.setAttribute("cy", p.y);
+      haloEl.setAttribute("cx", p.x);
+      haloEl.setAttribute("cy", p.y);
       stemEl.style.left = p.stemPct;
       panels.forEach((el) => el.classList.toggle("is-active", Number(el.dataset.panel) === p.panel));
-      if (p.fillRight && vagalFillEl) { vagalFillEl.style.right = p.fillRight; vagalFillEl.style.width = p.fillWidth; }
+      if (p.fillRight && vagalFillEl) {
+        vagalFillEl.style.right = p.fillRight;
+        vagalFillEl.style.width = p.fillWidth;
+      }
     }
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) setPhase(Number(entry.target.dataset.phase)); });
-    }, { threshold: 0.45 });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          setPhase(Number(entry.target.dataset.phase));
+        });
+      },
+      { threshold: 0.45 }
+    );
     document.querySelectorAll(".ohm-trigger").forEach((t) => io.observe(t));
 
     const FORM_ENDPOINT = "";
@@ -484,7 +708,9 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (FORM_ENDPOINT) {
-        try { await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } }); } catch (err) { console.error(err); }
+        try {
+          await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        } catch (err) { console.error(err); }
       }
       form.reset();
       statusEl.style.display = "block";
