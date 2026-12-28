@@ -65,7 +65,7 @@
       position: absolute; inset: 0;
       background-image:
         linear-gradient(180deg, rgba(246, 243, 236, 0.9) 0%, rgba(246, 243, 236, 0.8) 58%, rgba(246, 243, 236, 0.97) 100%),
-        url('nordic-bg.jpg');
+        url('ADVAMASH.jpg');
       background-size: cover; background-position: center; z-index: 0;
     }
     .hero-content { position: relative; z-index: 1; max-width: 720px; }
@@ -87,6 +87,29 @@
     .section-sand { background: var(--bg-sand); }
     h2 { font-size: clamp(1.85rem, 3.4vw, 2.45rem); font-weight: 400; line-height: 1.24; margin-bottom: 18px; }
     .prose-block p { font-size: 1.12rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 18px; }
+
+    .science-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 900px) { .science-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; } }
+    .science-side-media {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-xl);
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(28, 26, 23, 0.06);
+    }
+    .science-side-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+    .science-side-caption {
+      padding: 10px 8px 4px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
     /* =====================================================================
@@ -336,13 +359,31 @@
 
     <!-- SCIENCE -->
     <section id="science">
-      <div class="container-narrow">
-        <h2>המדע שבבסיס מנורת הויסות</h2>
-        <div class="prose-block">
-          <p>בפסיכולוגיה ובחקר המוח מוכר המונח Co-regulation (ויסות הדדי): בני אדם לא נרגעים לבד, אלא בשיתוף. בזכות מנגנוני שיקוף מוחיים ונוירוני מראה, הדבר שמרגיע את הילד יותר מכול הוא עד כמה האמא או האבא שמטפלים בו רגועים.</p>
-          <p>מחקרים בהתפתחות הילד (ובהם מחקריה של פרופ' רות פלדמן על סנכרון פיזיולוגי עם תינוקות) מראים שמערכות העצבים של האמא או האבא ושל התינוק מסתנכרנות זו עם זו בזמן מגע וטיפול: התינוק קולט את קצב הלב, הנשימה ומתח השרירים של מי שמחזיק אותו, ומגיב אליהם פיזיולוגית. כשקצב הלב והנשימה של האמא או האבא מואטים ומתייצבים – הגוף של התינוק מרפה ונרגע בעקבותיו.</p>
+      <div class="container">
+        <div class="science-grid">
+          <div>
+            <h2>המדע שבבסיס מנורת הויסות</h2>
+            <div class="prose-block">
+              <p>בפסיכולוגיה ובחקר המוח מוכר המונח Co-regulation (ויסות הדדי): בני אדם לא נרגעים לבד, אלא בשיתוף. בזכות מנגנוני שיקוף מוחיים ונוירוני מראה, הדבר שמרגיע את הילד יותר מכול הוא עד כמה האמא או האבא שמטפלים בו רגועים.</p>
+              <p>מחקרים בהתפתחות הילד (ובהם מחקריה של פרופ' רות פלדמן על סנכרון פיזיולוגי עם תינוקות) מראים שמערכות העצבים של האמא או האבא ושל התינוק מסתנכרנות זו עם זו בזמן מגע וטיפול: התינוק קולט את קצב הלב, הנשימה ומתח השרירים של מי שמחזיק אותו, ומגיב אליהם פיזיולוגית. כשקצב הלב והנשימה של האמא או האבא מואטים ומתייצבים – הגוף של התינוק מרפה ונרגע בעקבותיו.</p>
+            </div>
+            <div class="editorial-quote">בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.</div>
+          </div>
+
+          <aside class="science-side-media">
+            <img src="adva-side.jpg" alt="מנורת אדווה הקומפקטית מקרינה אדוות אור חמות על רצפת העץ בסלון נורדי" />
+            <p class="science-side-caption">אור ממוקד כלפי מטה – בלי סנוור ובלי להציף את מיטת התינוק.</p>
+          </aside>
         </div>
-        <div class="editorial-quote">בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.</div>
+      </div>
+    </section>
+
+    <section id="scene-preview" class="section-sand" style="padding: 56px 0;">
+      <div class="container">
+        <div class="science-side-media" style="max-width: 960px; margin: 0 auto;">
+          <img src="adva-resting-hero.jpg" alt="אמא נחה על הספה בסלון נורדי עם מוניטור תינוק, קפה ומנורת אדווה המקרינה אדוות אור" />
+          <p class="science-side-caption">רגעי התאוששות בבית – חיישן הדופק על פרק היד, מוניטור התינוק בהישג מבט, ואדווה שמקרינה אדוות אור חמות על הרצפה.</p>
+        </div>
       </div>
     </section>
 
