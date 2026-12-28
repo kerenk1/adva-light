@@ -217,32 +217,6 @@
       color: rgba(246, 243, 236, 0.72);
     }
 
-    /* Kit Showcase Cube */
-    .kit-cube {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 44px 32px;
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .kit-cube-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-warm);
-      margin-bottom: 24px;
-    }
-    .kit-cube-price { font-size: 2rem; font-weight: 600; color: var(--terracotta); }
-    .kit-cube-list { list-style: none; display: grid; gap: 16px; margin-bottom: 28px; }
-    .kit-cube-list li { display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--border-warm); }
-    .kit-cube-list strong { font-size: 1.12rem; font-weight: 600; color: var(--ink); }
-    .kit-cube-list span { font-size: 0.98rem; font-weight: 300; color: var(--ink-soft); }
-    .kit-cube-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-
     /* Reserve */
     .reserve-grid { display: grid; grid-template-columns: 1fr; gap: 36px; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 26px; }
     @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; align-items: center; } }
@@ -276,7 +250,7 @@
         <a href="#science">המדע</a>
         <a href="#journey">3 דקות עם Adva</a>
         <a href="#modes">מצבי ויסות</a>
-        <a href="#kit-showcase">הערכה</a>
+        <a href="#reserve">הערכה</a>
         <a href="#about">אודות</a>
       </nav>
       <a href="#reserve" class="btn-nav">מהדורת השקה מוגבלת : נותרו 21 יחידות במלאי.</a>
@@ -292,7 +266,7 @@
           <div class="hero-bottom-grid">
             <div>
               <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-              <p class="hero-subtitle">מה אם היה פשוט לוסת את המערכת בזמן אמת בזמן הטיפול בתינוק?<br />Adva , היא מנורת ויסות שמסונכרנת באופן מושלם לקצב הנשימה והדופק שלכם, ומאפשרת לכם להרגיע את התינוק בקלות.</p>
+              <p class="hero-subtitle">מה אם היה פשוט לוסת את המערכת בזמן אמת בזמן הטיפול בתינוק?<br />Adva היא מנורת ויסות שמסונכרנת באופן מושלם לקצב הנשימה והדופק שלך, ועוזרת לך להרגע.</p>
               <div class="cta-block">
                 <a href="#reserve" class="btn-primary">הזמיני את Adva</a>
               </div>
@@ -423,7 +397,7 @@
         <div class="reserve-grid">
           <div class="kit-info-col">
             <div class="kit-media">
-              <img src="adva-sensor-strap.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
+              <img src="band.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
             </div>
             <div>
               <h2>מה בערכה</h2>
@@ -461,36 +435,13 @@
       </div>
     </div>
 
-    <!-- KIT SHOWCASE CUBE -->
-    <section id="kit-showcase" class="section-sand">
-      <div class="container-narrow">
-        <div class="kit-cube">
-          <div class="kit-cube-header">
-            <h2>Adva: 349 ₪</h2>
-            <span class="kit-cube-price">מחיר השקה</span>
-          </div>
-          <ul class="kit-cube-list">
-            <li><strong>מנורת ויסות פרימיום</strong><span>מקרינה אדוות אור חמות על הרצפה ליצירת מרחב בטוח ונטול מסכים בחדר.</span></li>
-            <li><strong>צמיד דופק אופטי</strong><span>רצועת בד רכה המסונכרנת מראש לקריאת קצב הלב והנשימה בזמן אמת.</span></li>
-            <li><strong>3 דקות של ויסות</strong><span>סשן ממוקד שמייצר האטה פיזיולוגית ללא הפרעות מסך באמצע הלילה.</span></li>
-            <li><strong>מדריך כיס להורים</strong><span>עוגן מעשי לסגירת מעגל, הורדת עוררות וחזרה רגועה לשינה.</span></li>
-          </ul>
-          <div class="kit-cube-footer">
-            <a href="#reserve" class="btn-primary">⏳ מהדורת השקה מוגבלת: נותרו 21 יחידות במלאי</a>
-            <span class="cta-note">שמירת יחידה מהמלאי הראשון ללא חיוב מיידי באתר.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ABOUT -->
     <section id="about">
       <div class="container-narrow">
         <div class="about-box">
           <h2>אודות השיטה והחברה</h2>
-          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation ו-CBT להורים טריים.</p>
-          <p>השילוב נועד לגשר על הפער שבין הבנה עיונית לרגע של בכי או הצפה בלילה, ולהפוך נשימה אחת מודעת – להרגל יומיומי של חיבור ושקט.</p>
-          <p>המערכת מעניקה לכם מרחב בטוח לעיבוד, ויסות והתאוששות – בזמן ובקצב שלכם. הגשר שלכם בין הרעש בחוץ לשקט בפנים.</p>
+          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation להורים טריים.</p>
+          <p>השילוב נועד לגשר על הפער שבין הבנה לרגע של בכי או הצפה בלילה, ולהפוך נשימה אחת מודעת – להרגל יומיומי של חיבור ושקט.</p>
         </div>
       </div>
     </section>
@@ -502,7 +453,6 @@
       <div style="margin-top: 8px;">
         <a href="privacy.html">מדיניות פרטיות</a>
         <a href="#about">אודות</a>
-        <a href="#kit-showcase">הערכה</a>
       </div>
     </div>
   </footer>
