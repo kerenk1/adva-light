@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adva מנורת ויסות להורים </title>
+  <title>Adva מנורת ויסות להורים</title>
   <meta name="description" content="תינוק רגוע מתחיל בהורים רגועים. Adva – מנורת ויסות שעוזרת לך לשמור על קצב נשימה ודופק לב רגוע בזמן הטיפול בתינוק." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -67,7 +67,7 @@
       min-height: 90vh;
       display: flex;
       align-items: flex-start;
-      padding: 72px 0 48px;
+      padding: 64px 0 48px;
       overflow: hidden;
       color: #FFFFFF;
     }
@@ -86,12 +86,20 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 680px;
-      margin-right: 0;
-      margin-left: auto;
-      padding-top: 12px;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px 0 0 0;
+      display: flex;
+      justify-content: flex-start;
     }
-    .hero-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; justify-items: start; text-align: right; }
+    .hero-bottom-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      gap: 18px;
+      max-width: 640px;
+    }
     h1 {
       font-size: clamp(2.4rem, 5vw, 3.85rem);
       font-weight: 400;
@@ -101,17 +109,20 @@
       color: #FFFFFF;
       text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
     }
+    .hero h1 { text-align: right; width: 100%; }
     .hero-subtitle {
       font-size: clamp(1.12rem, 1.9vw, 1.28rem);
       font-weight: 400;
       margin-bottom: 0;
-      padding-right: 16px;
-      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      padding-right: 0;
+      border-right: none;
       color: rgba(255, 255, 255, 0.94);
       text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
+      text-align: right;
+      width: 100%;
     }
 
-    .cta-block { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .cta-block { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--ink); color: var(--bg-linen); font-family: 'Assistant', sans-serif;
@@ -281,7 +292,7 @@
           <div class="hero-bottom-grid">
             <div>
               <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-              <p class="hero-subtitle">ויסות מערכת העצבים בזמן אמת , מנורת ויסות שמסתנכרנת לחיישן הדופק המצורף בערכה ומורידה עוררות פיזיולוגית</p>
+              <p class="hero-subtitle">מה אם היה פשוט לוסת את המערכת בזמן אמת בזמן הטיפול בתינוק?<br />Adva , היא מנורת ויסות שמסונכרנת באופן מושלם לקצב הנשימה והדופק שלכם, ומאפשרת לכם להרגיע את התינוק בקלות.</p>
               <div class="cta-block">
                 <a href="#reserve" class="btn-primary">הזמיני את Adva</a>
               </div>
