@@ -17,6 +17,7 @@
       --ink-soft: #57524A;
       --ink-muted: #857E74;
       --terracotta: #B86B35;
+      --strip-deep: #2C2621;
       --border-warm: rgba(28, 26, 23, 0.12);
       --border-dark: rgba(255, 255, 255, 0.16);
       --radius-xl: 24px;
@@ -51,15 +52,16 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 1.28rem; font-weight: 600; }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--terracotta); }
-    .nav-links { display: none; gap: 24px; }
+    .nav-links { display: none; gap: 22px; }
     .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.96rem; }
+    .nav-links a:hover { color: var(--ink); }
     @media (min-width: 840px) { .nav-links { display: flex; } }
     .btn-nav {
       background: var(--ink); color: var(--bg-linen); text-decoration: none;
       padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.93rem; font-weight: 500; white-space: nowrap;
     }
 
-    /* Hero - Full-bleed Ohm-style visibility */
+    /* Hero */
     .hero {
       position: relative;
       min-height: 90vh;
@@ -81,18 +83,7 @@
       z-index: 0;
     }
     .hero-content { position: relative; z-index: 1; width: 100%; }
-    .hero-bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: end;
-    }
-    @media (min-width: 900px) {
-      .hero-bottom-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-    }
+    .hero-bottom-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end; }
     h1 {
       font-size: clamp(2.4rem, 5vw, 3.85rem);
       font-weight: 400;
@@ -129,24 +120,9 @@
     h2 { font-size: clamp(1.85rem, 3.4vw, 2.45rem); font-weight: 400; line-height: 1.24; margin-bottom: 18px; }
     .prose-block p { font-size: 1.12rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 18px; }
 
-    .parents-scene-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
-    @media (min-width: 900px) {
-      .parents-scene-grid { grid-template-columns: 1.25fr 0.75fr; gap: 40px; }
-    }
-    .parents-note-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: 18px;
-      padding: 28px 26px;
-      color: var(--ink);
-    }
+    .parents-scene-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; max-width: 1040px; margin: 0 auto; }
+    @media (min-width: 900px) { .parents-scene-grid { grid-template-columns: 1.25fr 0.75fr; gap: 40px; } }
+    .parents-note-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 18px; padding: 28px 26px; color: var(--ink); }
     .parents-note-card p { font-size: 1.06rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .parents-note-card p:last-child { margin-bottom: 0; }
 
@@ -154,10 +130,9 @@
     @media (min-width: 900px) { .science-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; } }
     .science-side-media { background: transparent; border: none; padding: 0; box-shadow: none; border-radius: 18px; overflow: hidden; }
     .science-side-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; border: none; box-shadow: none; display: block; }
-
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
-    /* OHM-INSPIRED PROGRESSIVE SCROLL JOURNEY ("3 דקות עם Adva") */
+    /* OHM Journey */
     .ohm-journey { position: relative; padding: 0; color: #F4F5F6; background: #232322; transition: background-color 0.85s ease; }
     .ohm-journey[data-phase="0"] { background-color: #232322; }
     .ohm-journey[data-phase="1"] { background-color: #323436; }
@@ -165,7 +140,6 @@
     .ohm-journey[data-phase="3"] { background-color: #5D7387; }
     .ohm-journey[data-phase="4"] { background-color: #7790A5; }
     .ohm-journey[data-phase="5"] { background-color: #A7BAC8; }
-
     .ohm-sticky-shell { position: sticky; top: 64px; min-height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: space-between; padding: 44px 24px 36px; max-width: 1120px; margin: 0 auto; }
     .ohm-top-row { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
     @media (min-width: 820px) { .ohm-top-row { grid-template-columns: 1.05fr 0.95fr; gap: 48px; } }
@@ -173,33 +147,26 @@
     .ohm-title em { font-style: italic; font-weight: 400; }
     .ohm-copy-block h3 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); font-weight: 500; color: #FFFFFF; margin-bottom: 10px; }
     .ohm-copy-block p { font-size: 1.08rem; font-weight: 300; color: rgba(244, 245, 246, 0.88); max-width: 520px; }
-
     .ohm-track-wrap { position: relative; width: 100%; margin: 28px 0 18px; }
     .ohm-track-svg { width: 100%; height: 84px; display: block; overflow: visible; }
     .ohm-stem { position: absolute; top: 0; bottom: 0; width: 1px; border-right: 1px dashed rgba(255, 255, 255, 0.45); transform: translateX(50%); pointer-events: none; }
-
     .ohm-stage { display: flex; justify-content: center; align-items: center; min-height: 250px; padding-bottom: 16px; }
     .stage-panel { display: none; width: 100%; max-width: 520px; animation: fadePanel 0.45s ease; }
     .stage-panel.is-active { display: block; }
     @keyframes fadePanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
     .lamp-photo-frame { border-radius: 18px; overflow: hidden; border: none; background: transparent; box-shadow: none; }
     .lamp-photo-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: none; display: block; }
-
     .wave-card { background: rgba(34, 36, 39, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 22px; backdrop-filter: blur(8px); }
     .wave-card svg { width: 100%; height: 150px; display: block; }
-
     .metrics-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .metric-tile { background: rgba(45, 51, 58, 0.78); border: 1px solid var(--border-dark); border-radius: 14px; padding: 28px 20px; text-align: center; }
     .metric-big { font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 300; line-height: 1.05; color: #FFFFFF; display: block; margin-top: 8px; }
     .metric-sub { font-size: 0.78rem; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.72); margin-top: 10px; display: block; }
-
     .vagal-card { background: rgba(65, 76, 86, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 26px 28px; }
     .vagal-title { font-size: 1.35rem; font-weight: 400; color: #FFF; margin-bottom: 26px; }
     .vagal-bar-line { position: relative; height: 2px; background: rgba(255, 255, 255, 0.35); margin: 18px 0 22px; }
     .vagal-fill { position: absolute; top: -11px; height: 24px; border-radius: 6px; background: linear-gradient(90deg, rgba(167, 186, 200, 0.35), rgba(220, 232, 240, 0.85)); border-right: 1.5px solid #FFF; border-left: 1.5px solid #FFF; transition: all 0.5s ease; }
     .vagal-labels { display: flex; justify-content: space-between; font-size: 0.82rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.78); }
-
     .ohm-triggers { position: relative; z-index: 2; }
     .ohm-trigger { height: 78vh; pointer-events: none; }
     .ohm-mid-cta { position: relative; z-index: 5; max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
@@ -211,9 +178,53 @@
     .clean-card h3 { font-size: 1.26rem; font-weight: 500; margin-bottom: 10px; }
     .clean-card p { font-size: 1.04rem; font-weight: 300; color: var(--ink-soft); }
 
-    .story-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 48px 32px; text-align: center; }
-    .story-card p { font-size: 1.15rem; font-weight: 300; color: var(--ink-soft); max-width: 660px; margin: 0 auto; }
+    /* Quote strip in contrasting color */
+    .quote-strip {
+      background: var(--strip-deep);
+      color: #F6F3EC;
+      padding: 56px 0;
+      text-align: center;
+    }
+    .quote-strip blockquote {
+      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+      font-weight: 300;
+      line-height: 1.45;
+      max-width: 760px;
+      margin: 0 auto 10px;
+    }
+    .quote-strip cite {
+      font-style: normal;
+      font-size: 0.98rem;
+      color: rgba(246, 243, 236, 0.72);
+    }
 
+    /* Kit Showcase Cube */
+    .kit-cube {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-xl);
+      padding: 44px 32px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .kit-cube-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-warm);
+      margin-bottom: 24px;
+    }
+    .kit-cube-price { font-size: 2rem; font-weight: 600; color: var(--terracotta); }
+    .kit-cube-list { list-style: none; display: grid; gap: 16px; margin-bottom: 28px; }
+    .kit-cube-list li { display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid var(--border-warm); }
+    .kit-cube-list strong { font-size: 1.12rem; font-weight: 600; color: var(--ink); }
+    .kit-cube-list span { font-size: 0.98rem; font-weight: 300; color: var(--ink-soft); }
+    .kit-cube-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+    /* Reserve */
     .reserve-grid { display: grid; grid-template-columns: 1fr; gap: 36px; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 26px; }
     @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; align-items: center; } }
     .kit-info-col { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
@@ -227,13 +238,15 @@
     .lead-form input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(28, 26, 23, 0.16); background: #fff; font-family: 'Assistant', sans-serif; font-size: 1.02rem; }
     .form-status { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(56, 124, 86, 0.12); color: #235438; font-weight: 500; display: none; }
 
+    /* About */
+    .about-box { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 44px 34px; }
+    .about-box p { font-size: 1.1rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
+    .about-box p:last-child { margin-bottom: 0; }
+
     footer { padding: 40px 0 52px; text-align: center; font-size: 0.92rem; color: var(--ink-muted); border-top: 1px solid var(--border-warm); }
-    main img, section img, aside img {
-      border: none !important;
-      box-shadow: none !important;
-      border-radius: 18px !important;
-      background: transparent !important;
-    }
+    footer a { color: var(--ink-soft); text-decoration: none; margin: 0 10px; }
+    footer a:hover { text-decoration: underline; }
+    main img, section img, aside img { border: none !important; box-shadow: none !important; border-radius: 18px !important; background: transparent !important; }
   </style>
 </head>
 <body>
@@ -244,7 +257,8 @@
         <a href="#science">המדע</a>
         <a href="#journey">3 דקות עם Adva</a>
         <a href="#modes">מצבי ויסות</a>
-        <a href="#story">הסיפור</a>
+        <a href="#kit-showcase">הערכה</a>
+        <a href="#about">אודות</a>
       </nav>
       <a href="#reserve" class="btn-nav">מהדורת השקה מוגבלת : נותרו 21 יחידות במלאי.</a>
     </header>
@@ -282,7 +296,6 @@
             </div>
             <div class="editorial-quote">בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.</div>
           </div>
-
           <aside class="science-side-media">
             <img src="adva-side.jpg" alt="מנורת Adva בסלון" />
           </aside>
@@ -302,7 +315,7 @@
       </div>
     </section>
 
-    <!-- OHM-STYLE STICKY PROGRESSIVE JOURNEY -->
+    <!-- OHM JOURNEY -->
     <section id="journey" class="ohm-journey" data-phase="0">
       <div class="ohm-sticky-shell">
         <div class="ohm-top-row">
@@ -312,7 +325,6 @@
             <p id="ohmBody">Adva משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את הצמיד – והגוף מתחיל לשקוע לשקט.</p>
           </div>
         </div>
-
         <div class="ohm-track-wrap" aria-hidden="true">
           <div class="ohm-stem" id="ohmStem"></div>
           <svg class="ohm-track-svg" viewBox="0 0 1000 84" preserveAspectRatio="none">
@@ -321,14 +333,10 @@
             <circle id="ohmDot" cx="120" cy="54" r="6.5" fill="#FFFFFF" />
           </svg>
         </div>
-
         <div class="ohm-stage">
           <div class="stage-panel is-active" data-panel="0">
-            <div class="lamp-photo-frame">
-              <img src="lamp.gif" alt="מנורת Adva מקרינה אדוות אור שקטות על הרצפה" />
-            </div>
+            <div class="lamp-photo-frame"><img src="lamp.gif" alt="מנורת Adva מקרינה אדוות אור שקטות על הרצפה" /></div>
           </div>
-
           <div class="stage-panel" data-panel="1">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -339,22 +347,12 @@
               </svg>
             </div>
           </div>
-
           <div class="stage-panel" data-panel="2">
             <div class="metrics-pair">
-              <div class="metric-tile">
-                <span style="opacity:0.75;">♥</span>
-                <span class="metric-big">66</span>
-                <span class="metric-sub">HEART RATE</span>
-              </div>
-              <div class="metric-tile">
-                <span style="opacity:0.75;">〰</span>
-                <span class="metric-big">78</span>
-                <span class="metric-sub">HEART RATE VARIABILITY</span>
-              </div>
+              <div class="metric-tile"><span style="opacity:0.75;">♥</span><span class="metric-big">66</span><span class="metric-sub">HEART RATE</span></div>
+              <div class="metric-tile"><span style="opacity:0.75;">〰</span><span class="metric-big">78</span><span class="metric-sub">HEART RATE VARIABILITY</span></div>
             </div>
           </div>
-
           <div class="stage-panel" data-panel="3">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -365,31 +363,19 @@
               </svg>
             </div>
           </div>
-
           <div class="stage-panel" data-panel="4">
             <div class="vagal-card">
               <div class="vagal-title">Vagal Tone</div>
-              <div class="vagal-bar-line">
-                <div class="vagal-fill" id="vagalFill" style="right: 46%; width: 22%;"></div>
-              </div>
-              <div class="vagal-labels">
-                <span>6%<br/>YOUR AVERAGE</span>
-                <span>18%<br/>THIS SESSION</span>
-              </div>
+              <div class="vagal-bar-line"><div class="vagal-fill" id="vagalFill" style="right: 46%; width: 22%;"></div></div>
+              <div class="vagal-labels"><span>6%<br/>YOUR AVERAGE</span><span>18%<br/>THIS SESSION</span></div>
             </div>
           </div>
         </div>
       </div>
-
       <div class="ohm-triggers" aria-hidden="true">
-        <div class="ohm-trigger" data-phase="0"></div>
-        <div class="ohm-trigger" data-phase="1"></div>
-        <div class="ohm-trigger" data-phase="2"></div>
-        <div class="ohm-trigger" data-phase="3"></div>
-        <div class="ohm-trigger" data-phase="4"></div>
-        <div class="ohm-trigger" data-phase="5"></div>
+        <div class="ohm-trigger" data-phase="0"></div><div class="ohm-trigger" data-phase="1"></div><div class="ohm-trigger" data-phase="2"></div>
+        <div class="ohm-trigger" data-phase="3"></div><div class="ohm-trigger" data-phase="4"></div><div class="ohm-trigger" data-phase="5"></div>
       </div>
-
       <div class="ohm-mid-cta">
         <a href="#reserve" class="btn-primary" style="background:#FFFFFF; color:#1C1A17;">מהדורת השקה מוגבלת : נותרו 21 יחידות במלאי.</a>
         <span class="cta-note">לאחר 3 דקות של ויסות – שמירת יחידה מהמלאי הראשון של Adva</span>
@@ -413,18 +399,8 @@
       </div>
     </section>
 
-    <!-- STORY -->
-    <section id="story">
-      <div class="container-narrow">
-        <div class="story-card">
-          <h2>מאיפה Adva נולדה</h2>
-          <p>Adva פותחה על ידי אמא שהתמודדה עם התקפי חרדה בזמן הטיפול בתינוק שלה בתקופת הקורונה, ובזמן אזעקות במלחמה בשנים האחרונות. מתוך ההבנה שכשכולם מסביב שמים במרכז רק את התינוק, מה שבאמת חסר ברגע האמת הוא כלי פשוט וזמין שמרגיע קודם כול את האמא או את האבא.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- RESERVE -->
-    <section id="reserve" class="section-sand">
+    <section id="reserve">
       <div class="container">
         <div class="reserve-grid">
           <div class="kit-info-col">
@@ -458,9 +434,60 @@
         </div>
       </div>
     </section>
+
+    <!-- PSYCHOLOGY QUOTE STRIP -->
+    <div class="quote-strip" aria-label="ציטוט פסיכולוגי">
+      <div class="container-narrow">
+        <blockquote>„אין דבר כזה תינוק לבדו – התינוק מתקיים תמיד יחד עם ההורה שמחזיק אותו, והשקט של ההורה הוא הקרקע שעליה התינוק נרגע.”</blockquote>
+        <cite>– בהשראת דונלד ויניקוט ומחקרי ויסות הדדי (Co-regulation)</cite>
+      </div>
+    </div>
+
+    <!-- KIT SHOWCASE CUBE -->
+    <section id="kit-showcase" class="section-sand">
+      <div class="container-narrow">
+        <div class="kit-cube">
+          <div class="kit-cube-header">
+            <h2>Adva: 349 ₪</h2>
+            <span class="kit-cube-price">מחיר השקה</span>
+          </div>
+          <ul class="kit-cube-list">
+            <li><strong>מנורת ויסות פרימיום</strong><span>מקרינה אדוות אור חמות על הרצפה ליצירת מרחב בטוח ונטול מסכים בחדר.</span></li>
+            <li><strong>צמיד דופק אופטי</strong><span>רצועת בד רכה המסונכרנת מראש לקריאת קצב הלב והנשימה בזמן אמת.</span></li>
+            <li><strong>3 דקות של ויסות</strong><span>סשן ממוקד שמייצר האטה פיזיולוגית ללא הפרעות מסך באמצע הלילה.</span></li>
+            <li><strong>מדריך כיס להורים</strong><span>עוגן מעשי לסגירת מעגל, הורדת עוררות וחזרה רגועה לשינה.</span></li>
+          </ul>
+          <div class="kit-cube-footer">
+            <a href="#reserve" class="btn-primary">⏳ מהדורת השקה מוגבלת: נותרו 21 יחידות במלאי</a>
+            <span class="cta-note">שמירת יחידה מהמלאי הראשון ללא חיוב מיידי באתר.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container-narrow">
+        <div class="about-box">
+          <h2>אודות השיטה והחברה</h2>
+          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation ו-CBT להורים טריים.</p>
+          <p>השילוב נועד לגשר על הפער שבין הבנה עיונית לרגע של בכי או הצפה בלילה, ולהפוך נשימה אחת מודעת – להרגל יומיומי של חיבור ושקט.</p>
+          <p>המערכת מעניקה לכם מרחב בטוח לעיבוד, ויסות והתאוששות – בזמן ובקצב שלכם. הגשר שלכם בין הרעש בחוץ לשקט בפנים.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer><div class="container">© 2026 Adva כל הזכויות שמורות.</div></footer>
+  <footer>
+    <div class="container">
+      <div>© 2026 Adva כל הזכויות שמורות.</div>
+      <div style="margin-top: 8px;">
+        <a href="privacy.html">מדיניות פרטיות</a>
+        <a href="#about">אודות</a>
+        <a href="#kit-showcase">הערכה</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const phases = [
@@ -471,7 +498,6 @@
       { heading: "סיום סשן", body: "מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי טלפון ובלי מסכים בחדר התינוק.", panel: 4, x: 845, y: 52, stemPct: "84.5%", fillRight: "46%", fillWidth: "22%" },
       { heading: "בניית קו בסיס – בלי מסכים", body: "בכל ערב ובכל לילה הגוף מתאפס מהר יותר. Adva עובדת בעצמה בחדר, ללא אפליקציה שמתחרה על תשומת הלב.", panel: 4, x: 935, y: 66, stemPct: "93.5%", fillRight: "32%", fillWidth: "36%" }
     ];
-
     const sectionEl = document.getElementById("journey");
     const headingEl = document.getElementById("ohmHeading");
     const bodyEl = document.getElementById("ohmBody");
@@ -480,7 +506,6 @@
     const stemEl = document.getElementById("ohmStem");
     const vagalFillEl = document.getElementById("vagalFill");
     const panels = document.querySelectorAll(".stage-panel");
-
     function setPhase(idx) {
       const p = phases[idx];
       if (!p) return;
@@ -493,12 +518,10 @@
       panels.forEach((el) => el.classList.toggle("is-active", Number(el.dataset.panel) === p.panel));
       if (p.fillRight && vagalFillEl) { vagalFillEl.style.right = p.fillRight; vagalFillEl.style.width = p.fillWidth; }
     }
-
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setPhase(Number(entry.target.dataset.phase)); });
     }, { threshold: 0.45 });
     document.querySelectorAll(".ohm-trigger").forEach((t) => io.observe(t));
-
     const FORM_ENDPOINT = "";
     const form = document.getElementById("reserveForm");
     const statusEl = document.getElementById("formStatus");
