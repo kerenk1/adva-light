@@ -59,29 +59,80 @@
       padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.93rem; font-weight: 500; white-space: nowrap;
     }
 
-    /* Hero */
-    .hero { position: relative; min-height: 80vh; display: flex; align-items: center; padding: 64px 0; overflow: hidden; }
+    /* Hero - Full-bleed Ohm-style visibility */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 64px 0 56px;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
     .hero-bg {
       position: absolute; inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(246, 243, 236, 0.9) 0%, rgba(246, 243, 236, 0.8) 58%, rgba(246, 243, 236, 0.97) 100%),
+        linear-gradient(180deg, rgba(20, 18, 15, 0.24) 0%, rgba(20, 18, 15, 0.14) 42%, rgba(20, 18, 15, 0.72) 100%),
         url('ADVAMASH.jpg');
       background-size: cover; background-position: center; z-index: 0;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 720px; }
-    h1 { font-size: clamp(2.3rem, 4.8vw, 3.55rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
-    .hero-subtitle { font-size: clamp(1.14rem, 2vw, 1.32rem); font-weight: 500; margin-bottom: 20px; padding-right: 16px; border-right: 2px solid var(--terracotta); }
-    .hero-prose p { font-size: 1.06rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
+    .hero-content { position: relative; z-index: 1; width: 100%; }
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+    @media (min-width: 900px) {
+      .hero-bottom-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    }
+    .hero-subtitle {
+      font-size: clamp(1.12rem, 1.9vw, 1.28rem);
+      font-weight: 400;
+      margin-bottom: 0;
+      padding-right: 16px;
+      border-right: 2px solid rgba(255, 255, 255, 0.75);
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hero-card {
+      background: rgba(24, 22, 19, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 22px 24px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-prose p { font-size: 0.98rem; font-weight: 300; color: rgba(255, 255, 255, 0.9); margin-bottom: 10px; }
+    .hero-prose p:last-child { margin-bottom: 0; }
 
-    .cta-block { margin-top: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .cta-block { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--ink); color: var(--bg-linen); font-family: 'Assistant', sans-serif;
       font-size: 1.06rem; font-weight: 500; text-decoration: none; padding: 14px 30px;
       border-radius: var(--radius-pill); border: none; cursor: pointer; transition: all 0.22s ease;
     }
+    .hero .btn-primary {
+      background: #FFFFFF;
+      color: #1C1A17;
+    }
     .btn-primary:hover { background: var(--terracotta); color: #fff; transform: translateY(-1px); }
     .cta-note { font-size: 0.92rem; color: var(--ink-muted); }
+    .hero .cta-note { color: rgba(255, 255, 255, 0.82); }
 
     section { padding: 84px 0; }
     .section-sand { background: var(--bg-sand); }
@@ -342,16 +393,18 @@
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-content">
-          <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-          <p class="hero-subtitle">ויסות מערכת העצבים בזמן אמת – מנורת ויסות שמסתנכרנת לחיישן הדופק המצורף בערכה ומורידה עוררות פיזיולוגית, ללא ידיים וללא מסכים בחדר.</p>
-          <div class="hero-prose">
-            <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
-            <p>אדווה היא מנורת ויסות לכם, האמא והאבא הטריים. התפקיד החדש של להיות הורה תופס את כולנו לצד האושר גם בנקודה של הרגשת אחריות גדולה, תהליך של ללמוד לטפל בתינוק ולהפוך לאמא ולאבא. זה קורה ברגע אחד, והמעבר הוא לא פשוט ולכן חשוב לשמור על עצמנו מווסתים ורגועים ככל שניתן, בשביל התינוק. ברגע שהאמא או האבא נרגעים הם חווים שינוי משמעותי בחוויית הטיפול: התינוק נרגע, "הרעש" מתמתן, וקל וברור יותר להבין מה הצורך המיידי שהוא זקוק לו. אדווה קיימת בדיוק בשביל לעזור לכם להרגע ולהתווסת, ודווקא ברגעים הקשים ביותר בזמן הזה, גם באמצע הלילה, היא נמצאת לצדכם.</p>
+        <div class="hero-bottom-grid">
+          <div class="hero-content">
+            <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
+            <p class="hero-subtitle">ויסות מערכת העצבים בזמן אמת – מנורת ויסות שמסתנכרנת לחיישן הדופק המצורף בערכה ומורידה עוררות פיזיולוגית, ללא ידיים וללא מסכים בחדר.</p>
+            <div class="cta-block">
+              <a href="#reserve" class="btn-primary">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
+              <span class="cta-note">ללא חיוב מיידי באתר – שמירת יחידה מהסבב הראשון ואישור פרטים לפני ייצור.</span>
+            </div>
           </div>
-          <div class="cta-block">
-            <a href="#reserve" class="btn-primary">לרכישה מוקדמת במחיר השקה · 349 ₪</a>
-            <span class="cta-note">ללא חיוב מיידי באתר – שמירת יחידה מהסבב הראשון ואישור פרטים לפני ייצור.</span>
+          <div class="hero-card hero-prose">
+            <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
+            <p>אדווה קיימת בדיוק בשביל לעזור לכם להירגע ולהתווסת – גם באמצע הלילה – כדי שהתינוק ירגיש את השקט שלכם.</p>
           </div>
         </div>
       </div>
@@ -408,14 +461,12 @@
         </div>
 
         <div class="ohm-stage">
-          <!-- Phase 0: Lamp photo -->
           <div class="stage-panel is-active" data-panel="0">
             <div class="lamp-photo-frame">
               <img src="lamp.gif" alt="מנורת אדווה מקרינה אדוות אור שקטות על הרצפה" />
             </div>
           </div>
 
-          <!-- Phase 1: Sine wave resonance -->
           <div class="stage-panel" data-panel="1">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -427,7 +478,6 @@
             </div>
           </div>
 
-          <!-- Phase 2: HR 66 / HRV 78 -->
           <div class="stage-panel" data-panel="2">
             <div class="metrics-pair">
               <div class="metric-tile">
@@ -443,7 +493,6 @@
             </div>
           </div>
 
-          <!-- Phase 3: Calm step curve -->
           <div class="stage-panel" data-panel="3">
             <div class="wave-card">
               <svg viewBox="0 0 520 150" fill="none">
@@ -455,7 +504,6 @@
             </div>
           </div>
 
-          <!-- Phase 4 & 5: Vagal Tone -->
           <div class="stage-panel" data-panel="4">
             <div class="vagal-card">
               <div class="vagal-title">Vagal Tone</div>
@@ -549,58 +597,12 @@
 
   <script>
     const phases = [
-      {
-        heading: "התחלת סשן",
-        body: "אדווה משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.",
-        panel: 0,
-        x: 120,
-        y: 54,
-        stemPct: "12%"
-      },
-      {
-        heading: "תוך דקה",
-        body: "הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור והסנכרון מלווים אתכם לתוך זרימה.",
-        panel: 1,
-        x: 290,
-        y: 35,
-        stemPct: "29%"
-      },
-      {
-        heading: "תוך 2 דקות",
-        body: "הדופק יורד, שונות קצב הלב עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב רגוע.",
-        panel: 2,
-        x: 495,
-        y: 25,
-        stemPct: "49.5%"
-      },
-      {
-        heading: "תוך 3 דקות",
-        body: "ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר.",
-        panel: 3,
-        x: 705,
-        y: 35,
-        stemPct: "70.5%"
-      },
-      {
-        heading: "סיום סשן",
-        body: "מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי טלפון ובלי מסכים בחדר התינוק.",
-        panel: 4,
-        x: 845,
-        y: 52,
-        stemPct: "84.5%",
-        fillRight: "46%",
-        fillWidth: "22%"
-      },
-      {
-        heading: "בניית קו בסיס – בלי מסכים",
-        body: "בכל ערב ובכל לילה הגוף מתאפס מהר יותר. אדווה עובדת בעצמה בחדר, ללא אפליקציה שמתחרה על תשומת הלב.",
-        panel: 4,
-        x: 935,
-        y: 66,
-        stemPct: "93.5%",
-        fillRight: "32%",
-        fillWidth: "36%"
-      }
+      { heading: "התחלת סשן", body: "אדווה משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.", panel: 0, x: 120, y: 54, stemPct: "12%" },
+      { heading: "תוך דקה", body: "הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור והסנכרון מלווים אתכם לתוך זרימה.", panel: 1, x: 290, y: 35, stemPct: "29%" },
+      { heading: "תוך 2 דקות", body: "הדופק יורד, שונות קצב הלב עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב רגוע.", panel: 2, x: 495, y: 25, stemPct: "49.5%" },
+      { heading: "תוך 3 דקות", body: "ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר.", panel: 3, x: 705, y: 35, stemPct: "70.5%" },
+      { heading: "סיום סשן", body: "מה שנשאר הוא איזון שאפשר לקחת אל תוך הלילה או אל הבוקר – בלי טלפון ובלי מסכים בחדר התינוק.", panel: 4, x: 845, y: 52, stemPct: "84.5%", fillRight: "46%", fillWidth: "22%" },
+      { heading: "בניית קו בסיס – בלי מסכים", body: "בכל ערב ובכל לילה הגוף מתאפס מהר יותר. אדווה עובדת בעצמה בחדר, ללא אפליקציה שמתחרה על תשומת הלב.", panel: 4, x: 935, y: 66, stemPct: "93.5%", fillRight: "32%", fillWidth: "36%" }
     ];
 
     const sectionEl = document.getElementById("journey");
@@ -618,27 +620,16 @@
       sectionEl.dataset.phase = String(idx);
       headingEl.textContent = p.heading;
       bodyEl.textContent = p.body;
-      dotEl.setAttribute("cx", p.x);
-      dotEl.setAttribute("cy", p.y);
-      haloEl.setAttribute("cx", p.x);
-      haloEl.setAttribute("cy", p.y);
+      dotEl.setAttribute("cx", p.x); dotEl.setAttribute("cy", p.y);
+      haloEl.setAttribute("cx", p.x); haloEl.setAttribute("cy", p.y);
       stemEl.style.left = p.stemPct;
       panels.forEach((el) => el.classList.toggle("is-active", Number(el.dataset.panel) === p.panel));
-      if (p.fillRight && vagalFillEl) {
-        vagalFillEl.style.right = p.fillRight;
-        vagalFillEl.style.width = p.fillWidth;
-      }
+      if (p.fillRight && vagalFillEl) { vagalFillEl.style.right = p.fillRight; vagalFillEl.style.width = p.fillWidth; }
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setPhase(Number(entry.target.dataset.phase));
-        });
-      },
-      { threshold: 0.45 }
-    );
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setPhase(Number(entry.target.dataset.phase)); });
+    }, { threshold: 0.45 });
     document.querySelectorAll(".ohm-trigger").forEach((t) => io.observe(t));
 
     const FORM_ENDPOINT = "";
@@ -647,9 +638,7 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (FORM_ENDPOINT) {
-        try {
-          await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        } catch (err) { console.error(err); }
+        try { await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } }); } catch (err) { console.error(err); }
       }
       form.reset();
       statusEl.style.display = "block";
