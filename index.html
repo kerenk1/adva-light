@@ -7,7 +7,7 @@
   <meta name="description" content="תינוק רגוע מתחיל בהורים רגועים. Adva – מנורת ויסות שעוזרת לך לשמור על קצב נשימה ודופק לב רגוע בזמן הטיפול בתינוק." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Frank+Ruhl+Libre:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-linen: #F6F3EC;
@@ -46,8 +46,19 @@
       border-bottom: 1px solid var(--border-warm);
     }
     header {
-      max-width: 1120px; margin: 0 auto; padding: 15px 24px;
-      display: flex; justify-content: flex-end; align-items: center; gap: 20px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
     }
     .nav-links { display: none; gap: 22px; margin-inline-end: auto; }
     .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.96rem; }
@@ -158,7 +169,6 @@
     .ohm-triggers { position: relative; z-index: 2; }
     .ohm-trigger { height: 78vh; pointer-events: none; }
     .ohm-mid-cta { position: relative; z-index: 5; max-width: 1120px; margin: 0 auto; padding: 120px 24px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-    .ohm-mid-cta .cta-note { color: rgba(28, 26, 23, 0.82); font-weight: 500; }
 
     .modes-duo { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
     @media (min-width: 820px) { .modes-duo { grid-template-columns: 1fr 1fr; } }
@@ -173,7 +183,11 @@
 
     /* Reserve */
     .reserve-grid { display: grid; grid-template-columns: 1fr; gap: 36px; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 26px; }
-    @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; align-items: center; } }
+    @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; padding: 48px; align-items: center; } }
+    .kit-info-col { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    @media (min-width: 600px) { .kit-info-col { grid-template-columns: 0.95fr 1.05fr; gap: 24px; } }
+    .kit-media { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .kit-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
     .kit-items { list-style: none; margin: 20px 0 24px; border-top: 1px solid var(--border-warm); }
     .kit-items li { padding: 13px 0; border-bottom: 1px solid var(--border-warm); font-size: 1.05rem; }
     .price-amount { font-size: 2.1rem; font-weight: 600; }
@@ -226,6 +240,7 @@
 <body>
   <div class="nav-wrap">
     <header>
+      <a href="#" class="brand-title">Adva</a>
       <nav class="nav-links">
         <a href="#parents">להורים</a>
         <a href="#science">המדע</a>
@@ -373,16 +388,22 @@
     <section id="reserve">
       <div class="container">
         <div class="reserve-grid">
-          <div>
-            <h2>מה בערכה</h2>
-            <ul class="kit-items">
-              <li>מנורת ויסות ביופידבק Adva</li>
-              <li>צמיד דופק מרצועת בד רכה</li>
-              <li>מדריך כיס מודפס לוויסות להורים</li>
-              <li>כבל טעינה USB-C</li>
-            </ul>
-            <div class="price-amount">349 ₪</div>
-            <p class="cta-note">מהדורת השקה מוגבלת: נותרו 21 יחידות במלאי</p>
+          <div class="kit-info-col">
+            <div class="kit-media">
+              <img src="Band.jpg" />
+              <img src="advalampnight.jpg" />
+            </div>
+            <div>
+              <h2>מה בערכה</h2>
+              <ul class="kit-items">
+                <li>מנורת ויסות ביופידבק Adva</li>
+                <li>צמיד דופק מרצועת בד רכה</li>
+                <li>מדריך כיס מודפס לוויסות להורים</li>
+                <li>כבל טעינה USB-C</li>
+              </ul>
+              <div class="price-amount">349 ₪</div>
+              <p class="cta-note">מהדורת השקה מוגבלת: נותרו 21 יחידות במלאי</p>
+            </div>
           </div>
 
           <div class="form-panel">
@@ -412,8 +433,8 @@
     <section id="about">
       <div class="container-narrow">
         <div class="about-box">
-          <h2>אודות Adva</h2>
-          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation להורים, ופותח בשילוב עם פסיכותרפיסטים ומטפלים רגשיים.</p>
+          <h2>אודות השיטה והחברה</h2>
+          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation להורים.</p>
           <p>מבוסס על עקרונות של ויסות הדדי (Co-regulation) וגישות קוגניטיביות-התנהגותיות, השילוב נועד להפוך רגעי עומס ליליים לרגעים של נוכחות וביטחון.</p>
         </div>
       </div>
