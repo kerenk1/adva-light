@@ -64,65 +64,60 @@
     /* Hero */
     .hero {
       position: relative;
-      min-height: 90vh;
+      min-height: 86vh;
       display: flex;
-      align-items: flex-start;
-      padding: 64px 0 48px;
+      align-items: center;
+      padding: 64px 0;
       overflow: hidden;
       color: #FFFFFF;
     }
     .hero-bg {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(20, 18, 15, 0.46) 0%, rgba(20, 18, 15, 0.14) 45%, rgba(20, 18, 15, 0.08) 75%, rgba(20, 18, 15, 0.35) 100%),
+        linear-gradient(270deg, rgba(20, 18, 15, 0.72) 0%, rgba(20, 18, 15, 0.42) 52%, rgba(20, 18, 15, 0.16) 100%),
         url('ADVAMASH.jpg');
       background-size: cover;
-      background-position: center 72%;
+      background-position: center 65%;
       transform: scaleX(-1);
       transform-origin: center;
       z-index: 0;
     }
+    .hero .container { position: relative; z-index: 1; width: 100%; }
     .hero-content {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 100%;
-      margin: 0;
-      padding: 12px 0 0 0;
-      display: flex;
-      justify-content: flex-start;
-    }
-    .hero-bottom-grid {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      max-width: 620px;
+      margin-inline-start: 0;
+      margin-inline-end: auto;
       text-align: right;
-      gap: 18px;
-      max-width: 640px;
     }
+    .hero-bottom-grid { display: flex; flex-direction: column; align-items: flex-start; text-align: right; gap: 18px; width: 100%; }
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
       font-weight: 400;
-      line-height: 1.12;
+      line-height: 1.14;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #FFFFFF;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+      text-align: right;
+      width: 100%;
     }
-    .hero h1 { text-align: right; width: 100%; }
     .hero-subtitle {
-      font-size: clamp(1.12rem, 1.9vw, 1.28rem);
+      font-size: clamp(1.08rem, 1.8vw, 1.25rem);
       font-weight: 400;
       margin-bottom: 0;
       padding-right: 0;
       border-right: none;
-      color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
       text-align: right;
       width: 100%;
     }
 
-    .cta-block { margin-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; }
+    .cta-block { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--ink); color: var(--bg-linen); font-family: 'Assistant', sans-serif;
@@ -138,47 +133,20 @@
     h2 { font-size: clamp(1.85rem, 3.4vw, 2.45rem); font-weight: 400; line-height: 1.24; margin-bottom: 18px; }
     .prose-block p { font-size: 1.12rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 18px; }
 
-    /* Alternating two-column sections (asymmetric) */
-    .split-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: center;
-      max-width: 1040px;
-      margin: 0 auto;
-    }
+    /* Alternating two-column sections */
+    .split-row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; max-width: 1040px; margin: 0 auto; }
     @media (min-width: 900px) {
       .split-row.text-right-img-left { grid-template-columns: 0.95fr 1.05fr; gap: 48px; }
       .split-row.img-right-text-left { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
     }
-    .parents-note-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: 18px;
-      padding: 32px 28px;
-      color: var(--ink);
-    }
+    .parents-note-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 18px; padding: 32px 28px; color: var(--ink); }
     .parents-note-card h2 { margin-bottom: 14px; }
     .parents-note-card p { font-size: 1.08rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .parents-note-card p:last-child { margin-bottom: 0; }
 
-    .listening-art-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-warm);
-    }
-    .listening-art-title {
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .listening-art-quote {
-      font-size: 1.04rem;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
+    .listening-art-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-warm); }
+    .listening-art-title { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .listening-art-quote { font-size: 1.04rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
 
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
@@ -228,25 +196,10 @@
     .clean-card h3 { font-size: 1.26rem; font-weight: 500; margin-bottom: 10px; }
     .clean-card p { font-size: 1.04rem; font-weight: 300; color: var(--ink-soft); }
 
-    /* Quote strip in contrasting color */
-    .quote-strip {
-      background: var(--strip-deep);
-      color: #F6F3EC;
-      padding: 56px 0;
-      text-align: center;
-    }
-    .quote-strip blockquote {
-      font-size: clamp(1.35rem, 2.6vw, 1.95rem);
-      font-weight: 300;
-      line-height: 1.45;
-      max-width: 760px;
-      margin: 0 auto 10px;
-    }
-    .quote-strip cite {
-      font-style: normal;
-      font-size: 0.98rem;
-      color: rgba(246, 243, 236, 0.72);
-    }
+    /* Quote strip */
+    .quote-strip { background: var(--strip-deep); color: #F6F3EC; padding: 56px 0; text-align: center; }
+    .quote-strip blockquote { font-size: clamp(1.35rem, 2.6vw, 1.95rem); font-weight: 300; line-height: 1.45; max-width: 760px; margin: 0 auto 10px; }
+    .quote-strip cite { font-style: normal; font-size: 0.98rem; color: rgba(246, 243, 236, 0.72); }
 
     /* Reserve */
     .reserve-grid { display: grid; grid-template-columns: 1fr; gap: 36px; background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: var(--radius-xl); padding: 36px 26px; }
@@ -267,9 +220,40 @@
     .about-box p { font-size: 1.1rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .about-box p:last-child { margin-bottom: 0; }
 
+    /* Privacy Modal / View */
+    .privacy-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 18, 15, 0.65);
+      backdrop-filter: blur(6px);
+      padding: 32px 16px;
+      overflow-y: auto;
+    }
+    .privacy-modal.is-open { display: flex; align-items: flex-start; justify-content: center; }
+    .privacy-sheet {
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-xl);
+      max-width: 780px;
+      width: 100%;
+      padding: 36px 30px;
+      margin: 24px auto;
+    }
+    .privacy-sheet h2 { margin-bottom: 12px; }
+    .privacy-sheet h3 { font-size: 1.15rem; margin: 18px 0 6px; }
+    .privacy-sheet p, .privacy-sheet li { color: var(--ink-soft); font-weight: 300; margin-bottom: 8px; }
+    .privacy-sheet ul { padding-right: 20px; }
+    .btn-close {
+      background: var(--ink); color: var(--bg-linen); border: none; border-radius: var(--radius-pill);
+      padding: 9px 20px; font-family: 'Assistant', sans-serif; font-size: 0.95rem; cursor: pointer;
+    }
+
     footer { padding: 40px 0 52px; text-align: center; font-size: 0.92rem; color: var(--ink-muted); border-top: 1px solid var(--border-warm); }
-    footer a { color: var(--ink-soft); text-decoration: none; margin: 0 10px; }
-    footer a:hover { text-decoration: underline; }
+    footer a, footer button { color: var(--ink-soft); text-decoration: none; margin: 0 10px; background: none; border: none; font-family: inherit; font-size: inherit; cursor: pointer; }
+    footer a:hover, footer button:hover { text-decoration: underline; }
     main img, section img, aside img { border: none !important; box-shadow: none !important; border-radius: 18px !important; background: transparent !important; }
   </style>
 </head>
@@ -308,7 +292,7 @@
       </div>
     </section>
 
-    <!-- 1. NEW PARENTS FIRST: text on right, image on left -->
+    <!-- 1. NEW PARENTS FIRST -->
     <section id="parents" class="section-sand" style="padding: 64px 0;">
       <div class="container">
         <div class="split-row text-right-img-left">
@@ -327,7 +311,7 @@
       </div>
     </section>
 
-    <!-- 2. SCIENCE SECOND: flipped layout (image on right, text on left) for asymmetry -->
+    <!-- 2. SCIENCE SECOND -->
     <section id="science">
       <div class="container">
         <div class="split-row img-right-text-left">
@@ -366,7 +350,7 @@
         </div>
         <div class="ohm-stage">
           <div class="stage-panel is-active" data-panel="0">
-            <div class="lamp-photo-frame"><img src="Advalampnight.gif" alt="אמא מחבקת תינוק בלילה ליד מנורת Adva המקרינה אדוות אור חמות" /></div>
+            <div class="lamp-photo-frame"><img src="Advalampnight.jpg" alt="אמא מחבקת תינוק בלילה ליד מנורת Adva המקרינה אדוות אור חמות" /></div>
           </div>
           <div class="stage-panel" data-panel="1">
             <div class="wave-card">
@@ -490,11 +474,31 @@
     <div class="container">
       <div>© 2026 Adva כל הזכויות שמורות.</div>
       <div style="margin-top: 8px;">
-        <a href="privacy.html">מדיניות פרטיות</a>
+        <button type="button" id="openPrivacy">מדיניות פרטיות</button>
         <a href="#about">אודות</a>
       </div>
     </div>
   </footer>
+
+  <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="privacy-sheet">
+      <h2 id="privacyTitle">מדיניות פרטיות – Adva</h2>
+      <p>מדיניות זו מסבירה כיצד Adva שומרת ומשתמשת במידע שנמסר באתר ובמערכת הוויסות (מנורת Adva וצמיד הדופק).</p>
+      <h3>1. מידע שאנו אוספים</h3>
+      <ul>
+        <li>פרטי קשר שנמסרים בטופס שמירת היחידה (שם, טלפון, אימייל אופציונלי).</li>
+        <li>נתוני שימוש בסיסיים באתר לשיפור מהירות ותצוגה.</li>
+        <li>קריאות דופק ושונות קצב לב (HRV) לצורך המשוב החזותי במכשיר – ללא שימוש רפואי אבחוני.</li>
+      </ul>
+      <h3>2. שימוש ושיתוף</h3>
+      <p>איננו מוכרים מידע אישי. המידע משמש לתיאום הזמנה מוקדמת ועדכון לפני ייצור בלבד.</p>
+      <h3>3. זכויות המשתמש</h3>
+      <p>ניתן לבקש עדכון או מחיקה של הפרטים בכל עת.</p>
+      <div style="margin-top: 20px;">
+        <button type="button" class="btn-close" id="closePrivacy">סגירה</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const phases = [
@@ -529,6 +533,7 @@
       entries.forEach((entry) => { if (entry.isIntersecting) setPhase(Number(entry.target.dataset.phase)); });
     }, { threshold: 0.45 });
     document.querySelectorAll(".ohm-trigger").forEach((t) => io.observe(t));
+
     const FORM_ENDPOINT = "";
     const form = document.getElementById("reserveForm");
     const statusEl = document.getElementById("formStatus");
@@ -540,6 +545,11 @@
       form.reset();
       statusEl.style.display = "block";
     });
+
+    const privacyModal = document.getElementById("privacyModal");
+    document.getElementById("openPrivacy").addEventListener("click", () => privacyModal.classList.add("is-open"));
+    document.getElementById("closePrivacy").addEventListener("click", () => privacyModal.classList.remove("is-open"));
+    privacyModal.addEventListener("click", (e) => { if (e.target === privacyModal) privacyModal.classList.remove("is-open"); });
   </script>
 </body>
 </html>
