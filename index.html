@@ -42,8 +42,7 @@
     /* Sticky Nav */
     .nav-wrap {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(246, 243, 236, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(246, 243, 236, 0.92);
       border-bottom: 1px solid var(--border-warm);
     }
     header {
@@ -61,63 +60,45 @@
       padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.93rem; font-weight: 500; white-space: nowrap;
     }
 
-    /* Hero */
+    /* Hero - רקע קבוע בלי שכבה מסתובבת שמזיזה תוכן */
     .hero {
       position: relative;
       min-height: 86vh;
       display: flex;
       align-items: center;
       padding: 64px 0;
-      overflow: hidden;
       color: #FFFFFF;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
+      background-color: #1C1A17;
       background-image:
-        linear-gradient(270deg, rgba(20, 18, 15, 0.72) 0%, rgba(20, 18, 15, 0.42) 52%, rgba(20, 18, 15, 0.16) 100%),
+        linear-gradient(270deg, rgba(20, 18, 15, 0.78) 0%, rgba(20, 18, 15, 0.50) 55%, rgba(20, 18, 15, 0.22) 100%),
         url('ADVAMASH.jpg');
       background-size: cover;
       background-position: center 65%;
-      transform: scaleX(-1);
-      transform-origin: center;
-      z-index: 0;
+      background-repeat: no-repeat;
     }
-    .hero .container { position: relative; z-index: 1; width: 100%; }
-    .hero-content {
-      position: relative;
-      z-index: 1;
+    .hero .container {
       width: 100%;
-      max-width: 620px;
-      margin-inline-start: 0;
-      margin-inline-end: auto;
+    }
+    .hero-content {
+      max-width: 600px;
       text-align: right;
     }
-    .hero-bottom-grid { display: flex; flex-direction: column; align-items: flex-start; text-align: right; gap: 18px; width: 100%; }
-    h1 {
+    .hero h1 {
       font-size: clamp(2.2rem, 4.6vw, 3.6rem);
       font-weight: 400;
       line-height: 1.14;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       color: #FFFFFF;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
-      text-align: right;
-      width: 100%;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
     }
     .hero-subtitle {
       font-size: clamp(1.08rem, 1.8vw, 1.25rem);
       font-weight: 400;
-      margin-bottom: 0;
-      padding-right: 0;
-      border-right: none;
       color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.45);
-      text-align: right;
-      width: 100%;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
     }
-
-    .cta-block { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .cta-block { margin-top: 22px; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--ink); color: var(--bg-linen); font-family: 'Assistant', sans-serif;
@@ -172,9 +153,9 @@
     .stage-panel { display: none; width: 100%; max-width: 520px; animation: fadePanel 0.45s ease; }
     .stage-panel.is-active { display: block; }
     @keyframes fadePanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .lamp-photo-frame { border-radius: 18px; overflow: hidden; border: none; background: transparent; box-shadow: none; }
-    .lamp-photo-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: none; display: block; }
-    .wave-card { background: rgba(34, 36, 39, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 22px; backdrop-filter: blur(8px); }
+    .lamp-photo-frame { border-radius: 18px; overflow: hidden; }
+    .lamp-photo-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block; }
+    .wave-card { background: rgba(34, 36, 39, 0.72); border: 1px solid var(--border-dark); border-radius: 14px; padding: 22px; }
     .wave-card svg { width: 100%; height: 150px; display: block; }
     .metrics-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .metric-tile { background: rgba(45, 51, 58, 0.78); border: 1px solid var(--border-dark); border-radius: 14px; padding: 28px 20px; text-align: center; }
@@ -206,7 +187,7 @@
     @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px; align-items: center; } }
     .kit-info-col { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
     @media (min-width: 600px) { .kit-info-col { grid-template-columns: 0.78fr 1.22fr; gap: 22px; align-items: center; } }
-    .kit-media { background: transparent; border: none; padding: 0; border-radius: 18px; overflow: hidden; }
+    .kit-media { border-radius: 18px; overflow: hidden; }
     .kit-items { list-style: none; margin: 20px 0 24px; border-top: 1px solid var(--border-warm); }
     .kit-items li { padding: 13px 0; border-bottom: 1px solid var(--border-warm); font-size: 1.05rem; }
     .price-amount { font-size: 2.1rem; font-weight: 600; }
@@ -220,14 +201,13 @@
     .about-box p { font-size: 1.1rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .about-box p:last-child { margin-bottom: 0; }
 
-    /* Privacy Modal / View */
+    /* Privacy Modal */
     .privacy-modal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
       background: rgba(20, 18, 15, 0.65);
-      backdrop-filter: blur(6px);
       padding: 32px 16px;
       overflow-y: auto;
     }
@@ -254,7 +234,7 @@
     footer { padding: 40px 0 52px; text-align: center; font-size: 0.92rem; color: var(--ink-muted); border-top: 1px solid var(--border-warm); }
     footer a, footer button { color: var(--ink-soft); text-decoration: none; margin: 0 10px; background: none; border: none; font-family: inherit; font-size: inherit; cursor: pointer; }
     footer a:hover, footer button:hover { text-decoration: underline; }
-    main img, section img, aside img { border: none !important; box-shadow: none !important; border-radius: 18px !important; background: transparent !important; }
+    main img, section img, aside img { border: none; box-shadow: none; border-radius: 18px; }
   </style>
 </head>
 <body>
@@ -276,17 +256,12 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content">
-          <div class="hero-bottom-grid">
-            <div>
-              <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
-              <p class="hero-subtitle">מה אם היה פשוט לוסת את המערכת בזמן אמת בזמן הטיפול בתינוק?<br />Adva היא מנורת ויסות שמסונכרנת באופן מושלם לקצב הנשימה והדופק שלך, ועוזרת לך להרגע.</p>
-              <div class="cta-block">
-                <a href="#reserve" class="btn-primary">הזמיני את Adva</a>
-              </div>
-            </div>
+          <h1>תינוק רגוע מתחיל באמא ואבא רגועים.</h1>
+          <p class="hero-subtitle">מה אם היה פשוט לוסת את המערכת בזמן אמת בזמן הטיפול בתינוק?<br />Adva היא מנורת ויסות שמסונכרנת באופן מושלם לקצב הנשימה והדופק שלך, ועוזרת לך להרגע.</p>
+          <div class="cta-block">
+            <a href="#reserve" class="btn-primary">הזמיני את Adva</a>
           </div>
         </div>
       </div>
@@ -306,7 +281,7 @@
               <p>איך הערוץ תקשורת הזה ישאר פנוי לחוות אותך אם משהו חוסם אותך מלהביא את עצמך באופן רגוע וקשוב אליו?</p>
             </div>
           </div>
-          <img src="adva-resting-hero.jpg" alt="אמא נחה עם מנורת Adva" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
+          <img src="adva-resting-hero.jpg" alt="אמא נחה עם מנורת Adva" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; display:block;" />
         </div>
       </div>
     </section>
@@ -316,7 +291,7 @@
       <div class="container">
         <div class="split-row img-right-text-left">
           <aside class="science-side-media">
-            <img src="adva-side.jpg" alt="מנורת Adva בסלון" />
+            <img src="adva-side.jpg" alt="מנורת Adva בסלון" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; display:block;" />
           </aside>
           <div>
             <h2>המדע שבבסיס מנורת הויסות</h2>
@@ -420,7 +395,7 @@
         <div class="reserve-grid">
           <div class="kit-info-col">
             <div class="kit-media">
-              <img src="Band.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
+              <img src="Band.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; display:block;" />
             </div>
             <div>
               <h2>מה בערכה</h2>
@@ -502,7 +477,7 @@
 
   <script>
     const phases = [
-      { heading: "התחלת סשן", body: "Adva משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את חיישן הדופק הזעיר – והגוף מתחיל לשקוע לשקט.", panel: 0, x: 120, y: 54, stemPct: "12%" },
+      { heading: "התחלת סשן", body: "Adva משתלבת באופן טבעי בשגרת הערב או הלילה. מניחים אותה ליד הכורסה או המיטה, עונדים את הצמיד – והגוף מתחיל לשקוע לשקט.", panel: 0, x: 120, y: 54, stemPct: "12%" },
       { heading: "תוך דקה", body: "הנשימה מואטת, השרירים משחררים מתח והקשב מתכנס פנימה כשאדוות האור והסנכרון מלווים אתכם לתוך זרימה.", panel: 1, x: 290, y: 35, stemPct: "29%" },
       { heading: "תוך 2 דקות", body: "הדופק יורד, שונות קצב הלב עולה והלחץ מתייצב. כשהגוף מגיע לרזוננס, האדוות על הרצפה מתייצבות לקצב רגוע.", panel: 2, x: 495, y: 25, stemPct: "49.5%" },
       { heading: "תוך 3 דקות", body: "ה-HRV מתייצב מעל קו הבסיס, חמימות חוזרת לכפות הידיים והמערכת הפאראסימפתטית נכנסת לפעולה – המחשבות שקטות יותר.", panel: 3, x: 705, y: 35, stemPct: "70.5%" },
