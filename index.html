@@ -186,8 +186,18 @@
     @media (min-width: 860px) { .reserve-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; padding: 48px; align-items: center; } }
     .kit-info-col { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
     @media (min-width: 600px) { .kit-info-col { grid-template-columns: 0.95fr 1.05fr; gap: 24px; } }
-    .kit-media { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .kit-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
+    .kit-media {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.kit-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
     .kit-items { list-style: none; margin: 20px 0 24px; border-top: 1px solid var(--border-warm); }
     .kit-items li { padding: 13px 0; border-bottom: 1px solid var(--border-warm); font-size: 1.05rem; }
     .price-amount { font-size: 2.1rem; font-weight: 600; }
