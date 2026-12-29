@@ -132,23 +132,54 @@
     .hero .btn-primary { background: #FFFFFF; color: #1C1A17; }
     .btn-primary:hover { background: var(--terracotta); color: #fff; transform: translateY(-1px); }
     .cta-note { font-size: 0.92rem; color: var(--ink-muted); }
-    .hero .cta-note { color: rgba(255, 255, 255, 0.82); }
 
     section { padding: 84px 0; }
     .section-sand { background: var(--bg-sand); }
     h2 { font-size: clamp(1.85rem, 3.4vw, 2.45rem); font-weight: 400; line-height: 1.24; margin-bottom: 18px; }
     .prose-block p { font-size: 1.12rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 18px; }
 
-    .parents-scene-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; max-width: 1040px; margin: 0 auto; }
-    @media (min-width: 900px) { .parents-scene-grid { grid-template-columns: 1.25fr 0.75fr; gap: 40px; } }
-    .parents-note-card { background: var(--bg-card); border: 1px solid var(--border-warm); border-radius: 18px; padding: 28px 26px; color: var(--ink); }
-    .parents-note-card p { font-size: 1.06rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
+    /* Alternating two-column sections (asymmetric) */
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    @media (min-width: 900px) {
+      .split-row.text-right-img-left { grid-template-columns: 0.95fr 1.05fr; gap: 48px; }
+      .split-row.img-right-text-left { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+    }
+    .parents-note-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 32px 28px;
+      color: var(--ink);
+    }
+    .parents-note-card h2 { margin-bottom: 14px; }
+    .parents-note-card p { font-size: 1.08rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .parents-note-card p:last-child { margin-bottom: 0; }
 
-    .science-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
-    @media (min-width: 900px) { .science-grid { grid-template-columns: 1.1fr 0.9fr; gap: 48px; } }
-    .science-side-media { background: transparent; border: none; padding: 0; box-shadow: none; border-radius: 18px; overflow: hidden; }
-    .science-side-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; border: none; box-shadow: none; display: block; }
+    .listening-art-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-warm);
+    }
+    .listening-art-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .listening-art-quote {
+      font-size: 1.04rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
     /* OHM Journey */
@@ -247,6 +278,7 @@
     <header>
       <a href="#" class="brand"><span class="brand-dot"></span><span>Adva</span></a>
       <nav class="nav-links">
+        <a href="#parents">להורים</a>
         <a href="#science">המדע</a>
         <a href="#journey">3 דקות עם Adva</a>
         <a href="#modes">מצבי ויסות</a>
@@ -276,10 +308,32 @@
       </div>
     </section>
 
-    <!-- SCIENCE -->
+    <!-- 1. NEW PARENTS FIRST: text on right, image on left -->
+    <section id="parents" class="section-sand" style="padding: 64px 0;">
+      <div class="container">
+        <div class="split-row text-right-img-left">
+          <div class="parents-note-card">
+            <h2>מזל טוב להורים</h2>
+            <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
+            <p>כשאנחנו רגועים, אפשר להתפנות בריכוז ובשקט אל התינוק, ולהגדיל את טווח ההקשבה שלנו. באופן הזה מתאפשר לנו להבחין ללא מאמץ מה הצורך המיידי של התינוק, וגם להביא את עצמנו לנוכחות שמאפשרת עבורו טיפול מיטבי ומאפשר, ולהוות עבורו ועבור עצמנו קרקע יציבה ובטוחה.</p>
+            <div class="listening-art-box">
+              <div class="listening-art-title">אמנות ההקשבה לתינוק</div>
+              <p class="listening-art-quote">„הביטי במחוות פניו וגופו, הקשיבי לצלילים שהוא מפיק, התבונני במבט שלו אלייך”</p>
+              <p>איך הערוץ תקשורת הזה ישאר פנוי לחוות אותך אם משהו חוסם אותך מלהביא את עצמך באופן רגוע וקשוב אליו?</p>
+            </div>
+          </div>
+          <img src="adva-resting-hero.jpg" alt="אמא נחה עם מנורת Adva" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCIENCE SECOND: flipped layout (image on right, text on left) for asymmetry -->
     <section id="science">
       <div class="container">
-        <div class="science-grid">
+        <div class="split-row img-right-text-left">
+          <aside class="science-side-media">
+            <img src="adva-side.jpg" alt="מנורת Adva בסלון" />
+          </aside>
           <div>
             <h2>המדע שבבסיס מנורת הויסות</h2>
             <div class="prose-block">
@@ -287,21 +341,6 @@
               <p>מחקרים בהתפתחות הילד (ובהם מחקריה של פרופ' רות פלדמן על סנכרון פיזיולוגי עם תינוקות) מראים שמערכות העצבים של האמא או האבא ושל התינוק מסתנכרנות זו עם זו בזמן מגע וטיפול: התינוק קולט את קצב הלב, הנשימה ומתח השרירים של מי שמחזיק אותו, ומגיב אליהם פיזיולוגית. כשקצב הלב והנשימה של האמא או האבא מואטים ומתייצבים – הגוף של התינוק מרפה ונרגע בעקבותיו.</p>
             </div>
             <div class="editorial-quote">בראש ובראשונה, המרכיב החשוב ביותר להרגעת התינוק הוא הוויסות הרגשי והפיזיולוגי של האמא או האבא.</div>
-          </div>
-          <aside class="science-side-media">
-            <img src="adva-side.jpg" alt="מנורת Adva בסלון" />
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="scene-preview" class="section-sand" style="padding: 64px 0;">
-      <div class="container">
-        <div class="parents-scene-grid">
-          <img src="adva-resting-hero.jpg" alt="אמא נחה עם מנורת Adva" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
-          <div class="parents-note-card">
-            <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
-            <p>Adva קיימת בדיוק בשביל לעזור לכם להירגע ולהתווסת – גם באמצע הלילה – כדי שהתינוק ירגיש את השקט שלכם.</p>
           </div>
         </div>
       </div>
@@ -327,7 +366,7 @@
         </div>
         <div class="ohm-stage">
           <div class="stage-panel is-active" data-panel="0">
-            <div class="lamp-photo-frame"><img src="lamp.gif" alt="מנורת Adva מקרינה אדוות אור שקטות על הרצפה" /></div>
+            <div class="lamp-photo-frame"><img src="Advalampnight.gif" alt="אמא מחבקת תינוק בלילה ליד מנורת Adva המקרינה אדוות אור חמות" /></div>
           </div>
           <div class="stage-panel" data-panel="1">
             <div class="wave-card">
@@ -397,7 +436,7 @@
         <div class="reserve-grid">
           <div class="kit-info-col">
             <div class="kit-media">
-              <img src="band.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
+              <img src="Band.jpg" alt="צמיד דופק מרצועת בד רכה" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; border:none; box-shadow:none; display:block;" />
             </div>
             <div>
               <h2>מה בערכה</h2>
@@ -440,7 +479,7 @@
       <div class="container-narrow">
         <div class="about-box">
           <h2>אודות השיטה והחברה</h2>
-          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation להורים טריים.</p>
+          <p>Adva מנגישה כלים מעשיים מתחום הוויסות הפיזיולוגי והפסיכותרפיה, המשלבים משוב דופק ונשימה בזמן אמת עם עקרונות של Co-regulation להורים.</p>
           <p>השילוב נועד לגשר על הפער שבין הבנה לרגע של בכי או הצפה בלילה, ולהפוך נשימה אחת מודעת – להרגל יומיומי של חיבור ושקט.</p>
         </div>
       </div>
