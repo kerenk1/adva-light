@@ -60,7 +60,7 @@
       padding: 9px 20px; border-radius: var(--radius-pill); font-size: 0.93rem; font-weight: 500; white-space: nowrap;
     }
 
-    /* Hero - רקע קבוע בלי שכבה מסתובבת שמזיזה תוכן */
+    /* Hero */
     .hero {
       position: relative;
       min-height: 86vh;
@@ -76,13 +76,8 @@
       background-position: center 65%;
       background-repeat: no-repeat;
     }
-    .hero .container {
-      width: 100%;
-    }
-    .hero-content {
-      max-width: 600px;
-      text-align: right;
-    }
+    .hero .container { width: 100%; }
+    .hero-content { max-width: 600px; text-align: right; }
     .hero h1 {
       font-size: clamp(2.2rem, 4.6vw, 3.6rem);
       font-weight: 400;
@@ -124,10 +119,6 @@
     .parents-note-card h2 { margin-bottom: 14px; }
     .parents-note-card p { font-size: 1.08rem; font-weight: 300; color: var(--ink-soft); margin-bottom: 14px; }
     .parents-note-card p:last-child { margin-bottom: 0; }
-
-    .listening-art-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-warm); }
-    .listening-art-title { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
-    .listening-art-quote { font-size: 1.04rem; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
 
     .editorial-quote { margin-top: 24px; padding: 22px 26px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-warm); font-size: 1.15rem; font-weight: 500; }
 
@@ -274,12 +265,8 @@
           <div class="parents-note-card">
             <h2>מזל טוב להורים</h2>
             <p>נולד לכם תינוק חדש, מזל טוב! הוא נכנס לחייכם, והוא מרכז עולמכם עכשיו... אין אחד שמכיר אותו טוב יותר מכם. ומהרגע הזה אתם ממשיכים ללמוד אותו בכל יום מחדש.</p>
-            <p>כשאנחנו רגועים, אפשר להתפנות בריכוז ובשקט אל התינוק, ולהגדיל את טווח ההקשבה שלנו. באופן הזה מתאפשר לנו להבחין ללא מאמץ מה הצורך המיידי של התינוק, וגם להביא את עצמנו לנוכחות שמאפשרת עבורו טיפול מיטבי ומאפשר, ולהוות עבורו ועבור עצמנו קרקע יציבה ובטוחה.</p>
-            <div class="listening-art-box">
-              <div class="listening-art-title">אמנות ההקשבה לתינוק</div>
-              <p class="listening-art-quote">„הביטי במחוות פניו וגופו, הקשיבי לצלילים שהוא מפיק, התבונני במבט שלו אלייך”</p>
-              <p>איך הערוץ תקשורת הזה ישאר פנוי לחוות אותך אם משהו חוסם אותך מלהביא את עצמך באופן רגוע וקשוב אליו?</p>
-            </div>
+            <p>הביטו במחוות פניו וגופו, הקשיבו לצלילים שהוא מפיק, התבונני במבטו אליכם. אתם העולם שלו, הקרקע שלו. ערוץ התקשורת שלכם עם התינוק הזה מדהים וחד-פעמי. ומה אם כשהוא במצוקה או קשה לו אנחנו לא במלואנו שם? איך נשאר פנויים לחוות אותו ולתקשר איתו אם הקושי הזה עובר אלינו ועוצר אותנו מלהביא את עצמנו באופן רגוע וקשוב אליו? הערוץ הזה יחסם זמנית. במקום שנוכל להיות שם בשבילו ברגע הזה שהוא צריך אותנו יותר מכל.</p>
+            <p>כשאנחנו רגועים, אנחנו בקשב מלא. אפשר להתפנות בריכוז ובשקט אל התינוק, ולהגדיל את טווח ההקשבה שלנו. באופן הזה מתאפשר לנו להבחין ללא מאמץ מה הצורך המיידי של התינוק, וגם להביא את עצמנו לנוכחות שמאפשרת עבורו טיפול מיטבי ומאפשר, ולהוות עבורו ועבור עצמנו קרקע יציבה ובטוחה.</p>
           </div>
           <img src="adva-resting-hero.jpg" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:18px; display:block;" />
         </div>
@@ -415,9 +402,9 @@
             <h3>שמירת יחידה מהמלאי הראשון ללא חיוב</h3>
             <p class="cta-note">אחרי הסיום – ניצור קשר לאישור פרטים והשלמת ההזמנה לפני תחילת הייצור.</p>
             <form class="lead-form" id="reserveForm">
-              <input type="text" name="name" placeholder="שם מלא" required aria-label="שם מלא" />
-              <input type="tel" name="phone" placeholder="טלפון נייד" required aria-label="טלפון נייד" />
-              <input type="email" name="email" placeholder="אימייל (אופציונלי)" aria-label="אימייל" />
+              <input type="text" name="name" placeholder="שם מלא" required />
+              <input type="tel" name="phone" placeholder="טלפון נייד" required />
+              <input type="email" name="email" placeholder="אימייל (אופציונלי)" />
               <button type="submit" class="btn-primary">שמירת יחידה מהמלאי הראשון ללא חיוב</button>
               <div class="form-status" id="formStatus">הפרטים נשמרו לרכישה מוקדמת במחיר השקה (349 ₪). ניצור קשר לפני פתיחת הסבב.</div>
             </form>
@@ -427,7 +414,7 @@
     </section>
 
     <!-- PSYCHOLOGY QUOTE STRIP -->
-    <div class="quote-strip" aria-label="ציטוט פסיכולוגי">
+    <div class="quote-strip">
       <div class="container-narrow">
         <blockquote>„אין דבר כזה תינוק לבדו – התינוק מתקיים תמיד יחד עם ההורה שמחזיק אותו, והשקט של ההורה הוא הקרקע שעליה התינוק נרגע.”</blockquote>
         <cite>– בהשראת דונלד ויניקוט ומחקרי ויסות הדדי (Co-regulation)</cite>
